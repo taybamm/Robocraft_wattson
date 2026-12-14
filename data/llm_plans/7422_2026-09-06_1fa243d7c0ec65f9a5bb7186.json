@@ -1,0 +1,196 @@
+{
+ "model": "claude-opus-5-5",
+ "lab_id": "7422",
+ "date": "2026-09-06",
+ "plan": {
+  "summary": "Lab 7422 has no classes scheduled for Sunday 2026-09-06. It opens 08:00-16:00 and all PCs start the day off. Since no class needs a PC today, no wake-ups are planned. The 23 unprotected student PCs with tested Wake-on-LAN (remote wake-up) will be shut down when left idle. This is allowed without approval and saves the full 20 W per PC. The 4 student PCs without tested Wake-on-LAN (03, 07, 24, 26) will be put to sleep instead. Shutting them down would need a supervisor's approval and would only save 1 W more per PC, which isn't worth it. The protected PC 7422-01 and 7422-ADMIN stay as they are, because the safety policy forbids acting on them.",
+  "pcs": [
+   {
+    "pc_id": "7422-01",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "PC is protected, so the safety policy forbids any action."
+   },
+   {
+    "pc_id": "7422-02",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-03",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN not tested, so sleep avoids needing approval for shutdown; no classes today."
+   },
+   {
+    "pc_id": "7422-04",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-05",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-06",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-07",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN not tested, so sleep avoids needing approval for shutdown; no classes today."
+   },
+   {
+    "pc_id": "7422-08",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-09",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-10",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-11",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-12",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-13",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-14",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-15",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-16",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-17",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-18",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-19",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-20",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-21",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-22",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-23",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-24",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN not tested, so sleep avoids needing approval for shutdown; no classes today."
+   },
+   {
+    "pc_id": "7422-25",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-26",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN not tested, so sleep avoids needing approval for shutdown; no classes today."
+   },
+   {
+    "pc_id": "7422-27",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-28",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN tested and no classes today, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7422-ADMIN",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Admin PC, which the safety policy says must not be touched."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 1920,
+  "output_tokens": 2545,
+  "cache_read_input_tokens": 4042,
+  "cache_creation_input_tokens": 0,
+  "calls": 2
+ },
+ "tool_calls": [
+  "read_lab_schedule",
+  "get_pc_status"
+ ],
+ "label": "LLM proposal (not a decision; reviewed by the safety policy)"
+}

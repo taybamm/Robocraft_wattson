@@ -1,0 +1,184 @@
+{
+ "model": "claude-haiku-5-5",
+ "lab_id": "7419",
+ "date": "2026-09-09",
+ "plan": {
+  "summary": "Lab 7419 on Wed 2026-09-09 has one class, a Practical 11:00-14:00 needing 24 student PCs (7419-01 to 7419-24). Wake PCs 01-24 at 10:45 for the class. Verified-WoL student PCs outside the class (25, 26) get SHUTDOWN with no wake. Non-WoL PCs 09, 10, 14 and 24 get SLEEP (Class A, no approval) rather than gated SHUTDOWN, so they stay wakeable. Protected PC 01 and the admin PC are left unchanged. No action happens during the class.",
+  "pcs": [
+   {
+    "pc_id": "7419-01",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": true,
+    "reason": "Protected PC needed for the 11:00 class; policy forbids changing it, so wake it at 10:45 only."
+   },
+   {
+    "pc_id": "7419-02",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-03",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-04",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-05",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-06",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-07",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-08",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-09",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No verified WoL, so shutdown would need approval and block remote wake; sleep is Class A, needs no approval, and it can be woken for the class."
+   },
+   {
+    "pc_id": "7419-10",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No verified WoL, so shutdown would need approval and block remote wake; sleep is Class A, needs no approval, and it can be woken for the class."
+   },
+   {
+    "pc_id": "7419-11",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-12",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-13",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-14",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No verified WoL, so shutdown would need approval and block remote wake; sleep is Class A, needs no approval, and it can be woken for the class."
+   },
+   {
+    "pc_id": "7419-15",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-16",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-17",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-18",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-19",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-20",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-21",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-22",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-23",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified, so shutdown when idle is safe and it can be woken at 10:45 for the 11:00 class."
+   },
+   {
+    "pc_id": "7419-24",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No verified WoL, so shutdown would need approval and block remote wake; sleep is Class A, needs no approval, and it can be woken for the class."
+   },
+   {
+    "pc_id": "7419-25",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Class B: WoL verified and not needed by the 11:00 class (only 24 PCs used), so shut down when idle."
+   },
+   {
+    "pc_id": "7419-26",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Class B: WoL verified and not needed by the 11:00 class (only 24 PCs used), so shut down when idle."
+   },
+   {
+    "pc_id": "7419-ADMIN",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Admin and protected PC; policy forbids any action on it."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 1874,
+  "output_tokens": 3742,
+  "cache_read_input_tokens": 4042,
+  "cache_creation_input_tokens": 0,
+  "calls": 2
+ },
+ "tool_calls": [
+  "read_lab_schedule",
+  "get_pc_status"
+ ],
+ "label": "LLM proposal (not a decision; reviewed by the safety policy)"
+}

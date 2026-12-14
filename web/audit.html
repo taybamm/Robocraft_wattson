@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wattson · Audit log</title><link rel="icon" href="img/icon.svg"><link rel="stylesheet" href="css/wattson.css">
+<style>
+  .ev{font-family:var(--mono);font-size:11px;letter-spacing:.6px;white-space:nowrap}
+  .ev.ok{color:var(--green)} .ev.no{color:var(--stop)} .ev.wt{color:var(--warn)} .ev.n{color:var(--muted)}
+  td.detail{max-width:720px}
+</style></head>
+<body><div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main">
+    <div class="top">
+      <div><div class="caps">Approval center · every step, in order</div><h1>Audit log</h1>
+        <div class="sub">Every proposal, policy decision, human answer and virtual action. Nothing is removed.</div></div>
+      <button class="btn line sm" id="csv">Export CSV</button>
+    </div>
+    <div class="note" style="margin-bottom:24px"><b>WATTSON</b><span>“If you want to know why I did something, or why I did not, it is written here.”</span></div>
+    <div class="card"><div class="chips" id="filters" style="margin-bottom:18px"></div>
+    <div id="body"><div class="loading">Loading…</div></div></div>
+  </main>
+</div>
+<script type="module">
+import { api } from "./js/api.js";
+import { shell, $, esc, fail } from "./js/shell.js";
+shell();
+
+const KIND = {
+  virtual_action_executed: ["Executed", "ok"], approval_approved: ["Approved", "ok"], approval_rejected: ["Rejected", "n"],
+  approval_requested: ["Asked a person", "wt"], approval_expired: ["Expired", "wt"], execution_cancelled: ["Cancelled by the check", "no"],
+  proposal_reviewed: ["Policy review", "n"], pc_state_changed: ["PC changed", "wt"], clock_advanced: ["Demo clock", "n"],
+};
+const GROUPS = { all: () => true, decisions: (e) => e.event.startsWith("approval_"), actions: (e) => ["virtual_action_executed", "execution_cancelled"].includes(e.event), policy: (e) => e.event === "proposal_reviewed" };
+let rows = [], group = "all";
+
+function render() {
+  const r = rows.filter(GROUPS[group]).slice().reverse();
+  $("#body").innerHTML = r.length ? `<table class="data"><thead><tr><th>Time</th><th>Event</th><th>PC</th><th>Detail</th></tr></thead><tbody>${r.map((e) => {
+    const [label, c] = KIND[e.event] || [e.event, "n"];
+    return `<tr><td class="mono">${esc((e.ts || "").replace("T", " "))}</td><td><span class="ev ${c}">${label}</span></td><td class="mono">${esc(e.pc_id || "–")}</td><td class="detail">${esc(e.detail)}</td></tr>`;
+  }).join("")}</tbody></table>` : '<div class="empty">Nothing logged yet.</div>';
+}
+
+$("#filters").innerHTML = Object.keys(GROUPS).map((g) => `<button class="chip" data-g="${g}" aria-pressed="${g === group}">${g}</button>`).join("");
+$("#filters").onclick = (e) => { const b = e.target.closest("[data-g]"); if (!b) return; group = b.dataset.g;
+  document.querySelectorAll("#filters .chip").forEach((c) => c.setAttribute("aria-pressed", c === b)); render(); };
+$("#csv").onclick = () => {
+  const cols = ["id", "ts", "event", "request_id", "pc_id", "detail"];
+  const csv = [cols.join(",")].concat(rows.map((r) => cols.map((c) => `"${String(r[c] ?? "").replace(/"/g, '""')}"`).join(","))).join("\n");
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "wattson_audit.csv"; a.click();
+};
+try { rows = await api.audit(); render(); } catch (e) { fail($("#body"), e); }
+</script>
+</body></html>

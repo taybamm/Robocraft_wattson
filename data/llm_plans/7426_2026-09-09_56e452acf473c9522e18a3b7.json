@@ -1,0 +1,196 @@
+{
+ "model": "claude-haiku-5-5",
+ "lab_id": "7426",
+ "date": "2026-09-09",
+ "plan": {
+  "summary": "Lab 7426 on Wed 2026-09-09 has one practical class 09:30-12:30 needing 13 student PCs (01-13). Class PCs with verified Wake-on-LAN are shut down between uses and woken 15 minutes before class (09:15). Class PCs without verified WoL (05, 10) are slept instead of shut down, which avoids approval and keeps them wakeable. Unused PCs with WoL are shut down, and unused PCs without WoL (16, 20) are slept to avoid approval. 7426-01 is protected and the admin PC is forbidden, so both are left unchanged. 7426-01 is needed for the class but cannot be woken by Wattson, so staff should power it on before 09:30.",
+  "pcs": [
+   {
+    "pc_id": "7426-01",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Protected PC needed for the 09:30 class; no automated action allowed, so staff should power it on manually before class."
+   },
+   {
+    "pc_id": "7426-02",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class with verified WoL, so shut down when idle and wake remotely at 09:15."
+   },
+   {
+    "pc_id": "7426-03",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class with verified WoL, so shut down when idle and wake remotely at 09:15."
+   },
+   {
+    "pc_id": "7426-04",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class with verified WoL, so shut down when idle and wake remotely at 09:15."
+   },
+   {
+    "pc_id": "7426-05",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class but has no verified WoL, so sleep (no approval) and wake at 09:15 rather than shut down."
+   },
+   {
+    "pc_id": "7426-06",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class with verified WoL, so shut down when idle and wake remotely at 09:15."
+   },
+   {
+    "pc_id": "7426-07",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class with verified WoL, so shut down when idle and wake remotely at 09:15."
+   },
+   {
+    "pc_id": "7426-08",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class with verified WoL, so shut down when idle and wake remotely at 09:15."
+   },
+   {
+    "pc_id": "7426-09",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class with verified WoL, so shut down when idle and wake remotely at 09:15."
+   },
+   {
+    "pc_id": "7426-10",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class but has no verified WoL, so sleep (no approval) and wake at 09:15 rather than shut down."
+   },
+   {
+    "pc_id": "7426-11",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class with verified WoL, so shut down when idle and wake remotely at 09:15."
+   },
+   {
+    "pc_id": "7426-12",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class with verified WoL, so shut down when idle and wake remotely at 09:15."
+   },
+   {
+    "pc_id": "7426-13",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class with verified WoL, so shut down when idle and wake remotely at 09:15."
+   },
+   {
+    "pc_id": "7426-14",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by the class, has verified WoL, so shut down when idle."
+   },
+   {
+    "pc_id": "7426-15",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by the class, has verified WoL, so shut down when idle."
+   },
+   {
+    "pc_id": "7426-16",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Not needed by the class and has no verified WoL, so sleep (no approval) rather than shut down."
+   },
+   {
+    "pc_id": "7426-17",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by the class, has verified WoL, so shut down when idle."
+   },
+   {
+    "pc_id": "7426-18",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by the class, has verified WoL, so shut down when idle."
+   },
+   {
+    "pc_id": "7426-19",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by the class, has verified WoL, so shut down when idle."
+   },
+   {
+    "pc_id": "7426-20",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Not needed by the class and has no verified WoL, so sleep (no approval) rather than shut down."
+   },
+   {
+    "pc_id": "7426-21",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by the class, has verified WoL, so shut down when idle."
+   },
+   {
+    "pc_id": "7426-22",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by the class, has verified WoL, so shut down when idle."
+   },
+   {
+    "pc_id": "7426-23",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by the class, has verified WoL, so shut down when idle."
+   },
+   {
+    "pc_id": "7426-24",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by the class, has verified WoL, so shut down when idle."
+   },
+   {
+    "pc_id": "7426-25",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by the class, has verified WoL, so shut down when idle."
+   },
+   {
+    "pc_id": "7426-26",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by the class, has verified WoL, so shut down when idle."
+   },
+   {
+    "pc_id": "7426-27",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by the class, has verified WoL, so shut down when idle."
+   },
+   {
+    "pc_id": "7426-28",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by the class, has verified WoL, so shut down when idle."
+   },
+   {
+    "pc_id": "7426-ADMIN",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Admin and protected PC, so no automated action is allowed."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 2011,
+  "output_tokens": 3349,
+  "cache_read_input_tokens": 4042,
+  "cache_creation_input_tokens": 0,
+  "calls": 2
+ },
+ "tool_calls": [
+  "read_lab_schedule",
+  "get_pc_status"
+ ],
+ "label": "LLM proposal (not a decision; reviewed by the safety policy)"
+}

@@ -1,0 +1,184 @@
+{
+ "model": "claude-opus-5-5",
+ "lab_id": "7419",
+ "date": "2026-09-06",
+ "plan": {
+  "summary": "Lab 7419 has no classes on Sunday 2026-09-06, so no PC needs to be woken today. The 21 unprotected student PCs with verified Wake-on-LAN (02-08, 11-13, 15-23, 25, 26) are set to SHUT DOWN when left on idle, which the safety policy allows without approval. PCs 09, 10, 14 and 24 don't have verified Wake-on-LAN, so they're set to SLEEP instead (also no approval needed). Shutting them down would need a supervisor's approval and would only save 1 W more per PC than sleep. Two PCs are left unchanged because the safety policy forbids any action on them: 7419-01, which is marked protected, and the admin PC, 7419-ADMIN. Staff shut every PC down at 16:00 as usual, so tomorrow starts the same way.",
+  "pcs": [
+   {
+    "pc_id": "7419-01",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "The PC is marked protected, so the policy forbids any action on it."
+   },
+   {
+    "pc_id": "7419-02",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-03",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-04",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-05",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-06",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-07",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-08",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-09",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is not verified, so sleep avoids the approval that shutdown would need."
+   },
+   {
+    "pc_id": "7419-10",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is not verified, so sleep avoids the approval that shutdown would need."
+   },
+   {
+    "pc_id": "7419-11",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-12",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-13",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-14",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is not verified, so sleep avoids the approval that shutdown would need."
+   },
+   {
+    "pc_id": "7419-15",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-16",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-17",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-18",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-19",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-20",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-21",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-22",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-23",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-24",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is not verified, so sleep avoids the approval that shutdown would need."
+   },
+   {
+    "pc_id": "7419-25",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-26",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "No classes today and Wake-on-LAN is verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7419-ADMIN",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "This is the admin PC and it is protected, so the policy forbids any action on it."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 1826,
+  "output_tokens": 2576,
+  "cache_read_input_tokens": 2021,
+  "cache_creation_input_tokens": 2021,
+  "calls": 2
+ },
+ "tool_calls": [
+  "read_lab_schedule",
+  "get_pc_status"
+ ],
+ "label": "LLM proposal (not a decision; reviewed by the safety policy)"
+}

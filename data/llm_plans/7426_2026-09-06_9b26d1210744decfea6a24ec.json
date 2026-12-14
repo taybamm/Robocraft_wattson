@@ -1,0 +1,196 @@
+{
+ "model": "claude-opus-5-5",
+ "lab_id": "7426",
+ "date": "2026-09-06",
+ "plan": {
+  "summary": "Lab 7426, Sunday 2026-09-06: one Practical from 10:00 to 11:00 uses PCs 01-14. PCs 02-14 get woken at 09:45. Seven of them can be woken over the network (Wake-on-LAN verified) and are shut down when idle. PCs 05 and 10 can't be, so they sleep instead, which needs no approval and still allows waking. PC 01 is protected and the admin PC is off-limits, so the plan doesn't touch them. A technician should switch PC 01 on by hand before 10:00. PCs 15-28 aren't needed. Those with network wake are shut down when idle; 16 and 20 lack it, so they sleep. A shutdown for those two would need supervisor approval and save only 1 W per PC over sleep. No supervisor approvals are needed. Every idle PC with an action drops from 20 W to 0-1 W. Nothing is planned during the class.",
+  "pcs": [
+   {
+    "pc_id": "7426-01",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Protected PC; the policy forbids any action, so a technician must switch it on by hand for the 10:00 class."
+   },
+   {
+    "pc_id": "7426-02",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Network wake verified, so shutdown needs no approval and it can be woken at 09:45 for the class."
+   },
+   {
+    "pc_id": "7426-03",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Network wake verified, so shutdown needs no approval and it can be woken at 09:45 for the class."
+   },
+   {
+    "pc_id": "7426-04",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Network wake verified, so shutdown needs no approval and it can be woken at 09:45 for the class."
+   },
+   {
+    "pc_id": "7426-05",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No network wake and needed for the class; sleep needs no approval and still allows a wake at 09:45."
+   },
+   {
+    "pc_id": "7426-06",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Network wake verified, so shutdown needs no approval and it can be woken at 09:45 for the class."
+   },
+   {
+    "pc_id": "7426-07",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Network wake verified, so shutdown needs no approval and it can be woken at 09:45 for the class."
+   },
+   {
+    "pc_id": "7426-08",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Network wake verified, so shutdown needs no approval and it can be woken at 09:45 for the class."
+   },
+   {
+    "pc_id": "7426-09",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Network wake verified, so shutdown needs no approval and it can be woken at 09:45 for the class."
+   },
+   {
+    "pc_id": "7426-10",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No network wake and needed for the class; sleep needs no approval and still allows a wake at 09:45."
+   },
+   {
+    "pc_id": "7426-11",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Network wake verified, so shutdown needs no approval and it can be woken at 09:45 for the class."
+   },
+   {
+    "pc_id": "7426-12",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Network wake verified, so shutdown needs no approval and it can be woken at 09:45 for the class."
+   },
+   {
+    "pc_id": "7426-13",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Network wake verified, so shutdown needs no approval and it can be woken at 09:45 for the class."
+   },
+   {
+    "pc_id": "7426-14",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Network wake verified, so shutdown needs no approval and it can be woken at 09:45 for the class."
+   },
+   {
+    "pc_id": "7426-15",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed today (class uses 01-14) and network wake verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7426-16",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Not needed today but has no network wake; sleep avoids an approval that would save only 1 W more."
+   },
+   {
+    "pc_id": "7426-17",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed today (class uses 01-14) and network wake verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7426-18",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed today (class uses 01-14) and network wake verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7426-19",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed today (class uses 01-14) and network wake verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7426-20",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Not needed today but has no network wake; sleep avoids an approval that would save only 1 W more."
+   },
+   {
+    "pc_id": "7426-21",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed today (class uses 01-14) and network wake verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7426-22",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed today (class uses 01-14) and network wake verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7426-23",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed today (class uses 01-14) and network wake verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7426-24",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed today (class uses 01-14) and network wake verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7426-25",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed today (class uses 01-14) and network wake verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7426-26",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed today (class uses 01-14) and network wake verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7426-27",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed today (class uses 01-14) and network wake verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7426-28",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed today (class uses 01-14) and network wake verified, so shutdown needs no approval."
+   },
+   {
+    "pc_id": "7426-ADMIN",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Admin and protected PC; the policy forbids any action on it."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 1965,
+  "output_tokens": 2923,
+  "cache_read_input_tokens": 4042,
+  "cache_creation_input_tokens": 0,
+  "calls": 2
+ },
+ "tool_calls": [
+  "read_lab_schedule",
+  "get_pc_status"
+ ],
+ "label": "LLM proposal (not a decision; reviewed by the safety policy)"
+}

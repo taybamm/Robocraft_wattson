@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wattson · Run agent</title><link rel="icon" href="img/icon.svg"><link rel="stylesheet" href="css/wattson.css">
+<style>
+  .box{padding:22px 24px;background:var(--surface);border:1px solid var(--hair);border-radius:18px;margin-top:18px}
+  textarea{width:100%;min-height:86px;margin-top:10px;padding:12px 14px;font:inherit;color:var(--ivory);background:var(--bg-2);border:1px solid var(--hair);border-radius:10px;resize:vertical}
+  .row{display:flex;gap:12px 20px;flex-wrap:wrap;align-items:center;margin-top:14px}
+  .row label{display:flex;gap:10px;align-items:center}
+  input[type=date],input[type=time]{font:inherit;color:var(--ivory);color-scheme:dark;background:var(--bg-2);border:1px solid var(--hair);border-radius:10px;padding:8px 10px}
+  .quiet{color:var(--muted);font-size:13px;margin-top:10px}
+  .counts{display:flex;gap:36px;flex-wrap:wrap;margin:6px 0 14px}
+  .counts b{display:block;font-family:var(--serif);font-weight:500;font-size:34px}
+  .scroll{overflow:auto;max-height:360px}
+  .req{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 0;border-top:1px solid var(--hair)}
+  .req p{color:var(--silver);font-size:14px;margin-top:6px;max-width:620px}
+  details summary{cursor:pointer;margin-top:14px;color:var(--silver)}
+</style></head>
+<body><div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main">
+    <div class="head">
+      <div class="caps">Give Wattson a goal · it checks, then asks you</div>
+      <h1>What should I do <em>today?</em></h1>
+    </div>
+    <div class="box">
+      <label class="caps" for="goal">Instruction</label>
+      <textarea id="goal" placeholder="Save energy today, but there is an extra exam at 14:00"></textarea>
+      <div class="row">
+        <label><span class="caps">Lab</span><select id="lab"></select></label>
+        <label><span class="caps">Date</span><input type="date" id="date"></label>
+        <label><span class="caps">Check at</span><input type="time" id="time" value="12:30" step="900"></label>
+      </div>
+      <div class="quiet" id="classes"></div>
+      <div class="row">
+        <button class="btn primary sm" id="run">Run agent</button>
+        <button class="btn line sm" id="example">Example exam (no Claude, free)</button>
+      </div>
+    </div>
+    <div id="msg"></div>
+    <div id="result" hidden>
+      <div class="box">
+        <div class="caps">What I understood</div><div id="understood"></div>
+      </div>
+      <div class="box">
+        <div class="counts" id="counts"></div>
+        <div class="scroll"><table class="data"><thead><tr><th>PC</th><th>Proposed</th><th>Class</th><th>Verdict</th><th>Wake by</th><th>Reason</th></tr></thead><tbody id="rows"></tbody></table></div>
+        <div class="quiet">Assumed: PCs are on and idle, except 02 and 03 (long task, may be interrupted) and 04 (must not be interrupted). Proposals follow a fixed rule.</div>
+        <div class="row">
+          <button class="btn primary sm" id="start">Start: do the allowed actions, ask me about the rest</button>
+          <label><span class="caps">Decided by</span><input type="text" id="who" value="Lab technician"></label>
+        </div>
+      </div>
+      <div class="box" id="approval" hidden></div>
+    </div>
+  </main>
+</div>
+<script type="module">
+import { shell, $, esc } from "./js/shell.js";
+shell("Virtual PCs only.");
+
+let plan = null, busy = false;
+async function call(method, path, body) {
+  const res = await fetch("/agent" + path, { method, headers: body ? { "Content-Type": "application/json" } : undefined,
+                                             body: body ? JSON.stringify(body) : undefined });
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(typeof data.detail === "string" ? data.detail : res.statusText);
+  return data;
+}
+async function act(fn) {
+  if (busy) return; busy = true; $("#msg").innerHTML = "";
+  document.querySelectorAll("main button").forEach((b) => (b.disabled = true));
+  try { await fn(); }
+  catch (e) { $("#msg").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+  finally { busy = false; document.querySelectorAll("main button").forEach((b) => (b.disabled = false)); }
+}
+function reset() { plan = null; $("#result").hidden = true; }
+
+async function options() {
+  const q = new URLSearchParams();
+  if ($("#lab").value) q.set("lab", $("#lab").value);
+  if ($("#date").value) q.set("day", $("#date").value);
+  const o = await call("GET", "/options?" + q);
+  if (!$("#lab").options.length) $("#lab").innerHTML = o.labs.map((l) => `<option>${esc(l)}</option>`).join("");
+  if (!$("#date").value) $("#date").value = o.date;
+  $("#classes").textContent = "Timetabled classes that day: " + (o.classes.join(", ") || "none");
+}
+
+async function show(extra, source) {
+  const p = { lab: $("#lab").value, date: $("#date").value, time: $("#time").value, extra_sessions: extra };
+  const rows = await call("POST", "/check", p);
+  plan = p;
+  $("#understood").innerHTML = `<p>${extra.length
+    ? extra.map((s) => `Extra ${esc(s.type)} from <b>${esc(s.start)}</b> to <b>${esc(s.end)}</b>${s.end_assumed ? " (no end time given, so protected until closing)" : ""}`).join("<br>")
+    : "No extra session. The normal timetable applies."}</p><div class="quiet">${esc(source)}</div>`;
+  const n = (v) => rows.filter((r) => r.verdict === v).length;
+  $("#counts").innerHTML = [["Allowed", "ALLOW"], ["Needs a person", "REQUIRE_APPROVAL"], ["Blocked", "NO_ACTION"]]
+    .map(([t, v]) => `<div><span class="caps">${t}</span><b>${n(v)}</b></div>`).join("");
+  $("#rows").innerHTML = rows.map((r) => `<tr><td class="mono">${esc(r.PC)}</td><td>${esc(r.proposed)}</td><td>${esc(r.class)}</td><td><span class="pill ${r.verdict === "ALLOW" ? "g" : r.verdict === "NO_ACTION" ? "s" : "w"}">${esc(r.verdict)}</span></td><td>${esc(r["wake by"])}</td><td>${esc(r.reason)}</td></tr>`).join("");
+  $("#approval").hidden = true;
+  $("#result").hidden = false;
+}
+
+function approvals(s) {
+  const pending = s.requests.filter((r) => r.status === "pending");
+  $("#approval").hidden = false;
+  $("#approval").innerHTML = `<div class="counts"><div><span class="caps">Virtual actions done</span><b>${s.executed}</b></div><div><span class="caps">Waiting for you</span><b>${pending.length}</b></div></div>`
+    + pending.map((r) => `<div class="req" data-id="${esc(r.request_id)}" data-pc="${esc(r.pc_id)}"><div><b>${esc(r.action)} PC ${esc(r.pc_id)}</b><p>${esc(r.reason)}</p></div>
+      <div class="row"><button class="btn primary sm" data-a="yes">Approve</button><button class="btn line sm" data-a="no">Reject</button><button class="btn ghost" data-a="login">Demo: a student logs in</button></div></div>`).join("")
+    + s.requests.filter((r) => r.status !== "pending").map((r) => `<div class="req">PC ${esc(r.pc_id)}: ${esc(r.outcome)}</div>`).join("")
+    + `<details><summary>Audit log of this run</summary><div class="scroll"><table class="data"><tbody>${s.audit.map((a) => `<tr><td class="mono">${esc(a.event)}</td><td class="mono">${esc(a.pc_id)}</td><td>${esc(a.detail)}</td></tr>`).join("")}</tbody></table></div></details>`;
+}
+
+$("#run").onclick = () => act(async () => {
+  reset();
+  const goal = $("#goal").value.trim();
+  if (!goal) throw new Error("Type an instruction first.");
+  $("#msg").innerHTML = '<div class="quiet">Claude is reading your instruction…</div>';
+  const { extra_sessions } = await call("POST", "/read", { goal });
+  await show(extra_sessions, "Read by Claude from your instruction. Nothing has been executed.");
+  $("#msg").innerHTML = "";
+});
+$("#example").onclick = () => act(() => show([{ start: "14:00", end: "16:00", type: "exam" }], "Example written in the page, not read by Claude. Nothing has been executed."));
+$("#start").onclick = () => act(async () => approvals(await call("POST", "/start", plan)));
+$("#approval").onclick = (e) => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const card = b.closest(".req");
+  act(async () => approvals(b.dataset.a === "login"
+    ? await call("POST", "/student-logs-in", { pc_id: card.dataset.pc })
+    : await call("POST", "/decide", { request_id: card.dataset.id, approved: b.dataset.a === "yes", decided_by: $("#who").value })));
+};
+["#lab", "#date"].forEach((s) => ($(s).onchange = () => { reset(); options(); }));
+$("#time").onchange = reset;
+options().catch((e) => { $("#msg").innerHTML = `<div class="err">${esc(e.message)}</div>`; });
+</script>
+</body></html>

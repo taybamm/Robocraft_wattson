@@ -1,0 +1,184 @@
+{
+ "model": "claude-haiku-5-5",
+ "lab_id": "7420",
+ "date": "2026-09-06",
+ "plan": {
+  "summary": "Lab 7420 on Sunday 2026-09-06 has no scheduled sessions. Student PCs 02-26 with verified Wake-on-LAN get SHUTDOWN (Class B, no approval, 0 W when idle). Student PCs without verified WoL get SLEEP (Class A, no approval, 1 W) rather than SHUTDOWN, which would need supervisor approval for only 1 W more. PC 7420-01 is protected and 7420-ADMIN is admin, so both are left unchanged. Wattson should wake PCs before any class that uses them.",
+  "pcs": [
+   {
+    "pc_id": "7420-01",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Protected PC, so Class D forbids any action; it is left as is."
+   },
+   {
+    "pc_id": "7420-02",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-03",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-04",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-05",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-06",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No verified Wake-on-LAN, so sleep (Class A, no approval) keeps it wakeable for classes."
+   },
+   {
+    "pc_id": "7420-07",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-08",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-09",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-10",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-11",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No verified Wake-on-LAN, so sleep (Class A, no approval) keeps it wakeable for classes."
+   },
+   {
+    "pc_id": "7420-12",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-13",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-14",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-15",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-16",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No verified Wake-on-LAN, so sleep (Class A, no approval) keeps it wakeable for classes."
+   },
+   {
+    "pc_id": "7420-17",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-18",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-19",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-20",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No verified Wake-on-LAN, so sleep (Class A, no approval) keeps it wakeable for classes."
+   },
+   {
+    "pc_id": "7420-21",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-22",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-23",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No verified Wake-on-LAN, so sleep (Class A, no approval) keeps it wakeable for classes."
+   },
+   {
+    "pc_id": "7420-24",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-25",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No verified Wake-on-LAN, so sleep (Class A, no approval) keeps it wakeable for classes."
+   },
+   {
+    "pc_id": "7420-26",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN is verified, so Class B shutdown needs no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-ADMIN",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Admin PC, so Class D forbids any action; it is left as is."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 1826,
+  "output_tokens": 3107,
+  "cache_read_input_tokens": 4042,
+  "cache_creation_input_tokens": 0,
+  "calls": 2
+ },
+ "tool_calls": [
+  "read_lab_schedule",
+  "get_pc_status"
+ ],
+ "label": "LLM proposal (not a decision; reviewed by the safety policy)"
+}

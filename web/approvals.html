@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wattson · Approvals</title><link rel="icon" href="img/icon.svg"><link rel="stylesheet" href="css/wattson.css">
+<style>
+  .head h1 em{color:var(--warn)}
+  .head h1 em.ok{color:var(--green)}
+  .bar{display:flex;align-items:center;gap:10px 18px;flex-wrap:wrap;padding:14px 22px;background:var(--surface);border:1px solid var(--hair);border-radius:18px;margin:24px 0 18px}
+  .bar .clock{font-family:var(--serif);font-weight:500;font-size:22px;margin-right:6px}
+  .bar label{display:flex;align-items:center;gap:10px;margin-left:auto}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:24px;margin-top:8px;align-items:start}
+  .req{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 28px;padding:22px 24px;background:var(--surface);border:1px solid var(--hair);border-radius:18px;margin-bottom:14px}
+  .req:not(.done){border-left:3px solid var(--warn)}
+  .req .id{font-family:var(--serif);font-weight:500;font-size:24px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .req p{font-size:14.5px;color:var(--silver);line-height:1.65;margin-top:8px;max-width:620px}
+  .req .meta{display:flex;gap:8px 20px;margin-top:10px;flex-wrap:wrap;font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+  .req .meta .t{color:var(--warn)}
+  .acts{display:flex;flex-direction:column;gap:8px;align-items:stretch;min-width:150px}
+  .acts .row{display:flex;gap:8px}
+  .acts .row .btn{flex:1}
+  .log{grid-column:1/-1;margin-top:14px;display:grid;gap:8px;font-family:var(--mono);font-size:12px;letter-spacing:.2px}
+  .log div{display:grid;grid-template-columns:52px 20px minmax(0,1fr);color:var(--silver);line-height:1.5;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+  .log div.in{opacity:1;transform:none}
+  .log .tm{color:var(--muted)} .log .ok{color:var(--green)} .log .no{color:var(--stop)} .log .wt{color:var(--warn)}
+  .log div.end{color:var(--ivory)}
+  .req.done .id{color:var(--silver)}
+  .req.done{background:var(--bg-2)}
+  h2.sec{font-family:var(--mono);font-weight:400;font-size:11px;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted);margin:30px 0 12px}
+  .aside .block{padding:22px 24px;background:var(--surface);border:1px solid var(--hair);border-radius:18px;margin-bottom:16px}
+  .room{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 10px;margin-top:16px}
+  .room figure{display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--mono);font-size:10px;color:var(--muted)}
+  .room .pc{width:24px;height:24px}
+  .cls{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:13px;color:var(--silver);line-height:1.5;margin-top:12px}
+  .cls b{font-family:var(--mono);font-weight:500}
+  @media (max-width:1100px){.cols{grid-template-columns:1fr}.bar label{margin-left:0}}
+  @media (max-width:600px){.req{grid-template-columns:1fr;padding:18px}.acts{margin-top:16px}}
+</style></head>
+<body><div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main">
+    <div class="head">
+      <div class="caps">Class C · a person decides · lab 7426 demo</div>
+            <h1 id="h1">&nbsp;</h1>
+    </div>
+    <div class="note" style="margin-top:22px"><b>WATTSON</b><span id="say">&nbsp;</span></div>
+    <div class="bar" role="group" aria-label="Demo controls">
+      <span class="caps">Demo clock</span><span class="clock" id="clock">–</span>
+      <button class="btn line sm" data-adv="15">+15 min</button>
+      <button class="btn line sm" data-adv="60">+60 min</button>
+      <button class="btn ghost" id="reset">Reset demo</button>
+      <label><span class="caps">Decided by</span><input type="text" id="who" aria-label="Name of the person deciding" style="width:170px"></label>
+    </div>
+    <div id="msg"></div>
+    <div class="cols">
+      <section>
+        <div id="pending"></div>
+        <h2 class="sec" id="decidedTitle" hidden>Decided</h2>
+        <div id="decided"></div>
+      </section>
+      <aside class="aside">
+        <div class="block">
+          <div class="caps">Demo PCs in lab 7426 · now</div>
+          <div class="room" id="room"></div>
+          <div class="key" style="margin-top:18px;gap:10px 18px">
+            <span><i class="pc a"></i>Waiting for you</span><span><i class="pc r"></i>Off</span><span><i class="pc s"></i>Asleep</span>
+            <span><i class="pc u"></i>In use</span><span><i class="pc i"></i>On, idle</span><span><i class="pc p"></i>Protected</span>
+          </div>
+        </div>
+        <div class="block">
+          <div class="caps">Why you are asked</div>
+          <div class="cls"><b class="g">A</b>Sleep an idle PC. Automatic.</div>
+          <div class="cls"><b class="g">B</b>Shut down a PC with verified Wake-on-LAN. Automatic.</div>
+          <div class="cls"><b class="w">C</b>Anything riskier waits here for one hour. No reply means no action.</div>
+          <div class="cls"><b class="s">D</b>Never: admin, instructor and protected PCs, or a PC in use.</div>
+        </div>
+      </aside>
+    </div>
+  </main>
+</div>
+<script type="module">
+import { api } from "./js/api.js";
+import { shell, refreshBadge, $, esc, fail } from "./js/shell.js";
+shell("Lab supervisor<br>Virtual PCs only.");
+
+const who = $("#who");
+who.value = localStorage.getItem("wattson.who") || "Lab technician";
+who.onchange = () => localStorage.setItem("wattson.who", who.value.trim());
+
+let clock = null, busy = false;
+const minutes = (a, b) => Math.round((new Date(a) - new Date(b)) / 60000);
+const cap = (t) => t.charAt(0).toUpperCase() + t.slice(1);
+const hm = (iso) => (iso || "").slice(11, 16);
+const STATUS = { executed: ["Executed", "g"], approved_not_executed: ["Cancelled by the check", "s"], rejected: ["Rejected", ""], expired: ["Expired · no action", "w"] };
+
+// one line of the decision log, from a real audit row
+function line(a) {
+  const t = hm(a.ts);
+  switch (a.event) {
+    case "approval_approved": return [t, "✓", "ok", a.detail.replace(/^approved/, "Approved")];
+    case "approval_rejected": return [t, "✕", "no", a.detail.replace(/^rejected/, "Rejected")];
+    case "approval_expired": return [t, "■", "wt", "No reply within one hour · nothing done"];
+    case "execution_cancelled": return [t, "✕", "no", `Something changed: ${a.detail} Nothing done.`];
+    case "virtual_action_executed": return [t, "✓", "ok", "Still safe · action executed (virtual) and verified"];
+    case "pc_state_changed": return [t, "!", "wt", `PC changed: ${a.detail}`];
+    default: return null;
+  }
+}
+function logFor(requestId, pcId, audit, animate) {
+  const rows = audit.filter((a) => a.request_id === requestId || (a.pc_id === pcId && a.event === "pc_state_changed"))
+                    .filter((a) => a.event !== "approval_requested").map(line).filter(Boolean);
+  // an approval is always followed by a fresh check of the PC (ApprovalCenter.decide -> revalidate)
+  const i = rows.findIndex((r) => r[3].startsWith("Approved"));
+  if (i >= 0 && rows[i + 1]) rows.splice(i + 1, 0, [rows[i][0], "…", "wt", `Checking ${pcId} again before acting`]);
+  return `<div class="log">${rows.map((r, k) => `<div class="${animate ? "" : "in"}${k === rows.length - 1 ? " end" : ""}"><span class="tm">${r[0]}</span><span class="${r[2]}">${r[1]}</span><span>${esc(r[3])}</span></div>`).join("")}</div>`;
+}
+function play(el) {
+  el.querySelectorAll(".log div:not(.in)").forEach((d, k) => setTimeout(() => d.classList.add("in"), 250 + k * 750));
+}
+
+function plainState(s) {
+  return s.replace("on/idle", "On and idle").replace(", long task running", ", running a long task")
+          .replace(", Wake-on-LAN not verified", ", Wake-on-LAN not verified");
+}
+function sayFor(pending) {
+  if (!pending.length) return "Nothing needs you now. Even after you say yes, I check the PC once more before I act.";
+  const r = pending[0], next = (r.schedule_context.match(/next class \w+ (\d\d:\d\d)/) || [])[1];
+  if (r.pc_state.includes("Wake-on-LAN not verified"))
+    return `${r.pc_id} has no verified Wake-on-LAN. If I shut it down, I cannot wake it again${next ? ` for the ${next} class` : ""}. So I am asking you.`;
+  if (r.pc_state.includes("long task"))
+    return `${r.pc_id} is running a long task that may be interrupted. Shutting it down would stop it, so the decision is yours.`;
+  return `${r.pc_id} needs a person to decide before I act.`;
+}
+
+async function load(animateId) {
+  let health, all, pcs, audit;
+  try { [health, all, pcs, audit] = await Promise.all([api.health(), api.requests(), api.pcs(), api.audit()]); }
+  catch (e) { return fail($("#pending"), e); }
+  clock = health.demo_clock;
+  $("#clock").textContent = new Date(clock).toLocaleString("en-GB", { weekday: "short", hour: "2-digit", minute: "2-digit" });
+  const pending = all.filter((r) => r.status === "pending"), decided = all.filter((r) => r.status !== "pending").reverse();
+  const inUse = new Set(pcs.filter((p) => p.status === "in_use").map((p) => p.pc_id));
+
+  const n = pending.length;
+  const first = n ? Math.min(...pending.map((r) => minutes(r.expires_at, clock))) : 0;
+  $("#h1").innerHTML = n
+    ? `<span class="ring">${n}</span> decision${n > 1 ? "s are" : " is"} waiting.<br><em>${n > 1 ? "The first expires" : "It expires"} in ${first} min.</em>`
+    : `<span class="ring">0</span> decisions are waiting.<br><em class="ok">Nothing needs you now.</em>`;
+  $("#say").textContent = "“" + sayFor(pending) + "”";
+
+  $("#pending").innerHTML = n ? pending.map((r) => `
+    <article class="req" data-id="${esc(r.request_id)}" data-pc="${esc(r.pc_id)}">
+      <div>
+        <div class="id">PC ${esc(r.pc_id)} <span class="pill w">${esc(r.action.toLowerCase())}</span>${inUse.has(r.pc_id) ? '<span class="pill s">a student is using it now</span>' : ""}</div>
+        <p>${esc(plainState(r.pc_state))}. ${esc(cap(r.schedule_context.replace(/^Lab \d+: /, "")))}.</p>
+        <div class="meta"><span>Saves about ${r.energy_kwh} kWh</span><span>Proposed ${hm(r.requested_at)}</span><span class="t">Expires in ${minutes(r.expires_at, clock)} min</span><span>Class ${esc(r.safety_class)}</span></div>
+      </div>
+      <div class="acts">
+        <div class="row"><button class="btn primary sm" data-a="approve">Approve</button><button class="btn line sm" data-a="reject">Reject</button></div>
+        <button class="btn ghost" data-a="login" ${inUse.has(r.pc_id) ? "disabled" : ""} title="Demo event: the PC comes into use before you decide">Demo: a student logs in</button>
+      </div>
+    </article>`).join("") : `<div class="empty">Nothing needs you. I am watching the labs.</div>`;
+
+  $("#decidedTitle").hidden = !decided.length;
+  $("#decided").innerHTML = decided.map((r) => {
+    const [label, c] = STATUS[r.status] || [r.status, ""];
+    return `<article class="req done" id="d-${esc(r.request_id)}">
+      <div><div class="id">PC ${esc(r.pc_id)} <span class="pill ${c}">${label}</span></div></div><div></div>
+      ${logFor(r.request_id, r.pc_id, audit, r.request_id === animateId)}</article>`;
+  }).join("");
+  if (animateId) play(document.getElementById("d-" + animateId));
+
+  const waiting = new Set(pending.map((r) => r.pc_id));
+  $("#room").innerHTML = pcs.map((p) => {
+    const c = waiting.has(p.pc_id) ? "a" : p.admin || p.protected ? "p" : p.power_state === "shutdown" ? "r" : p.power_state === "sleep" ? "s" : p.status === "in_use" ? "u" : "i";
+    return `<figure title="${esc(p.note)}"><i class="pc ${c}"></i>${esc(p.pc_id.replace("7426-", ""))}</figure>`;
+  }).join("");
+  refreshBadge();
+}
+
+async function act(fn, okMsg) {
+  if (busy) return; busy = true; $("#msg").innerHTML = "";
+  try { return await fn(); }
+  catch (e) { $("#msg").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+  finally { busy = false; }
+}
+
+$("#pending").onclick = async (e) => {
+  const b = e.target.closest("[data-a]"); if (!b) return;
+  const card = b.closest(".req"), id = card.dataset.id, pc = card.dataset.pc, name = who.value.trim();
+  if (b.dataset.a === "login") { await act(() => api.studentLogsIn(pc)); return load(); }
+  if (!name) { $("#msg").innerHTML = '<div class="err">Write your name in “Decided by”: every decision is signed in the audit log.</div>'; who.focus(); return; }
+  card.querySelectorAll("button").forEach((x) => (x.disabled = true));
+  await act(() => (b.dataset.a === "approve" ? api.approve(id, name) : api.reject(id, name)));
+  load(id);
+};
+document.querySelectorAll("[data-adv]").forEach((b) => (b.onclick = async () => { await act(() => api.advance(+b.dataset.adv)); load(); }));
+$("#reset").onclick = async () => { await act(() => api.resetDemo()); load(); };
+load();
+</script>
+</body></html>

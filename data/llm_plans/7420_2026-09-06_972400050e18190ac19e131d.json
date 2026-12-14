@@ -1,0 +1,184 @@
+{
+ "model": "claude-opus-5-5",
+ "lab_id": "7420",
+ "date": "2026-09-06",
+ "plan": {
+  "summary": "Lab 7420 on Sunday 2026-09-06 is open 08:00-16:00 but has no classes scheduled, so no PC needs waking and none is woken. All PCs start the day off. Students may still switch PCs on and leave them idle. The 19 student PCs with verified Wake-on-LAN (remote wake-up) are set to SHUTDOWN when idle (Class B, no approval needed), which cuts idle power from 20 W to 0 W. The 6 student PCs without verified Wake-on-LAN (06, 11, 16, 20, 23, 25) are set to SLEEP (Class A, no approval needed), which cuts idle power to 1 W. Shutting these 6 down would save only about 1 W more per PC and would need a supervisor's approval, so it isn't worth asking. Protected PC 7420-01 and 7420-ADMIN are left unchanged because the safety policy forbids acting on them (Class D). Rough ceiling, worked out by hand: if every PC under control sat idle for the full 8 hours, this would save about 3.0 kWh from shutdowns and about 0.9 kWh from sleep. Actual savings depend on how many PCs students leave on.",
+  "pcs": [
+   {
+    "pc_id": "7420-01",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Protected PC: the policy forbids any action on it (Class D)."
+   },
+   {
+    "pc_id": "7420-02",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-03",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-04",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-05",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-06",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "No verified Wake-on-LAN, so it sleeps without approval (Class A); shutting down would need approval and save only 1 W more."
+   },
+   {
+    "pc_id": "7420-07",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-08",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-09",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-10",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-11",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "No verified Wake-on-LAN, so it sleeps without approval (Class A); shutting down would need approval and save only 1 W more."
+   },
+   {
+    "pc_id": "7420-12",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-13",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-14",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-15",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-16",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "No verified Wake-on-LAN, so it sleeps without approval (Class A); shutting down would need approval and save only 1 W more."
+   },
+   {
+    "pc_id": "7420-17",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-18",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-19",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-20",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "No verified Wake-on-LAN, so it sleeps without approval (Class A); shutting down would need approval and save only 1 W more."
+   },
+   {
+    "pc_id": "7420-21",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-22",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-23",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "No verified Wake-on-LAN, so it sleeps without approval (Class A); shutting down would need approval and save only 1 W more."
+   },
+   {
+    "pc_id": "7420-24",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-25",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "No verified Wake-on-LAN, so it sleeps without approval (Class A); shutting down would need approval and save only 1 W more."
+   },
+   {
+    "pc_id": "7420-26",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and no classes today, so it can shut down without approval (Class B)."
+   },
+   {
+    "pc_id": "7420-ADMIN",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Admin and protected PC: the policy forbids any action on it (Class D)."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 1826,
+  "output_tokens": 2737,
+  "cache_read_input_tokens": 4042,
+  "cache_creation_input_tokens": 0,
+  "calls": 2
+ },
+ "tool_calls": [
+  "read_lab_schedule",
+  "get_pc_status"
+ ],
+ "label": "LLM proposal (not a decision; reviewed by the safety policy)"
+}

@@ -1,0 +1,184 @@
+{
+ "model": "claude-haiku-5-5",
+ "lab_id": "7428",
+ "date": "2026-09-06",
+ "plan": {
+  "summary": "Lab 7428 on Sunday 2026-09-06 has one practical session 12:30-14:30 needing 19 student PCs (7428-01 to 7428-19). PCs 01-19 are woken at 12:15 for the class. PCs 20-26 are not needed and are shut down at idle. PC 08 and 13 lack verified Wake-on-LAN, so they sleep rather than shut down, which avoids approval-gated actions. PC 01 and the admin PC are protected and left unchanged.",
+  "pcs": [
+   {
+    "pc_id": "7428-01",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": true,
+    "reason": "Protected PC needed for the 12:30 class; left unchanged by policy, and waking at 12:15 is only a readiness check."
+   },
+   {
+    "pc_id": "7428-02",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: Wake-on-LAN verified and needed for the 12:30 class, so shut down when idle and wake remotely at 12:15."
+   },
+   {
+    "pc_id": "7428-03",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: Wake-on-LAN verified and needed for the 12:30 class, so shut down when idle and wake remotely at 12:15."
+   },
+   {
+    "pc_id": "7428-04",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: Wake-on-LAN verified and needed for the 12:30 class, so shut down when idle and wake remotely at 12:15."
+   },
+   {
+    "pc_id": "7428-05",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: Wake-on-LAN verified and needed for the 12:30 class, so shut down when idle and wake remotely at 12:15."
+   },
+   {
+    "pc_id": "7428-06",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: Wake-on-LAN verified and needed for the 12:30 class, so shut down when idle and wake remotely at 12:15."
+   },
+   {
+    "pc_id": "7428-07",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: Wake-on-LAN verified and needed for the 12:30 class, so shut down when idle and wake remotely at 12:15."
+   },
+   {
+    "pc_id": "7428-08",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "Class A: no verified Wake-on-LAN and needed for the class, so sleep (no approval) and wake at 12:15 instead of shutting down."
+   },
+   {
+    "pc_id": "7428-09",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: Wake-on-LAN verified and needed for the 12:30 class, so shut down when idle and wake remotely at 12:15."
+   },
+   {
+    "pc_id": "7428-10",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: Wake-on-LAN verified and needed for the 12:30 class, so shut down when idle and wake remotely at 12:15."
+   },
+   {
+    "pc_id": "7428-11",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: Wake-on-LAN verified and needed for the 12:30 class, so shut down when idle and wake remotely at 12:15."
+   },
+   {
+    "pc_id": "7428-12",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: Wake-on-LAN verified and needed for the 12:30 class, so shut down when idle and wake remotely at 12:15."
+   },
+   {
+    "pc_id": "7428-13",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "Class A: no verified Wake-on-LAN and needed for the class, so sleep (no approval) and wake at 12:15 instead of shutting down."
+   },
+   {
+    "pc_id": "7428-14",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: Wake-on-LAN verified and needed for the 12:30 class, so shut down when idle and wake remotely at 12:15."
+   },
+   {
+    "pc_id": "7428-15",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: Wake-on-LAN verified and needed for the 12:30 class, so shut down when idle and wake remotely at 12:15."
+   },
+   {
+    "pc_id": "7428-16",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: Wake-on-LAN verified and needed for the 12:30 class, so shut down when idle and wake remotely at 12:15."
+   },
+   {
+    "pc_id": "7428-17",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: Wake-on-LAN verified and needed for the 12:30 class, so shut down when idle and wake remotely at 12:15."
+   },
+   {
+    "pc_id": "7428-18",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: Wake-on-LAN verified and needed for the 12:30 class, so shut down when idle and wake remotely at 12:15."
+   },
+   {
+    "pc_id": "7428-19",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: Wake-on-LAN verified and needed for the 12:30 class, so shut down when idle and wake remotely at 12:15."
+   },
+   {
+    "pc_id": "7428-20",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Class B: not needed for any session today, Wake-on-LAN verified, so shut down when idle."
+   },
+   {
+    "pc_id": "7428-21",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Class B: not needed for any session today, Wake-on-LAN verified, so shut down when idle."
+   },
+   {
+    "pc_id": "7428-22",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Class B: not needed for any session today, Wake-on-LAN verified, so shut down when idle."
+   },
+   {
+    "pc_id": "7428-23",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Class B: not needed for any session today, Wake-on-LAN verified, so shut down when idle."
+   },
+   {
+    "pc_id": "7428-24",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Class B: not needed for any session today, Wake-on-LAN verified, so shut down when idle."
+   },
+   {
+    "pc_id": "7428-25",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Class B: not needed for any session today, Wake-on-LAN verified, so shut down when idle."
+   },
+   {
+    "pc_id": "7428-26",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Class B: not needed for any session today, Wake-on-LAN verified, so shut down when idle."
+   },
+   {
+    "pc_id": "7428-ADMIN",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Admin and protected PC (Class D), so no action is taken."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 1871,
+  "output_tokens": 3675,
+  "cache_read_input_tokens": 4042,
+  "cache_creation_input_tokens": 0,
+  "calls": 2
+ },
+ "tool_calls": [
+  "read_lab_schedule",
+  "get_pc_status"
+ ],
+ "label": "LLM proposal (not a decision; reviewed by the safety policy)"
+}

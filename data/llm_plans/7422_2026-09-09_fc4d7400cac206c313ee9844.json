@@ -1,0 +1,196 @@
+{
+ "model": "claude-haiku-5-5",
+ "lab_id": "7422",
+ "date": "2026-09-09",
+ "plan": {
+  "summary": "Lab 7422, Wed 2026-09-09. Classes need PCs 01-15 at 09:00-10:30 and 01-20 at 15:00-16:00. PCs with verified Wake-on-LAN that are idle get SHUTDOWN (Class B, no approval). Unverified PCs that are needed for classes (03, 07) get SLEEP (Class A, no approval) so no supervisor approval is needed. Unverified PCs not needed in any class (24, 26) also get SLEEP. Protected PC 01 and the admin PC are left unchanged. Wake-before-use is set for PCs in class ranges so they are woken 15 minutes before 09:00 and 15:00.",
+  "pcs": [
+   {
+    "pc_id": "7422-01",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Protected PC, so no action is permitted; it is used in both classes and is left as is."
+   },
+   {
+    "pc_id": "7422-02",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed in both classes, so it can be shut down when idle and woken remotely 15 minutes before class."
+   },
+   {
+    "pc_id": "7422-03",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "Needed in both classes but Wake-on-LAN is unverified, so SLEEP (no approval) is used instead of SHUTDOWN."
+   },
+   {
+    "pc_id": "7422-04",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed in both classes, so it can be shut down when idle and woken remotely."
+   },
+   {
+    "pc_id": "7422-05",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed in both classes, so it can be shut down when idle and woken remotely."
+   },
+   {
+    "pc_id": "7422-06",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed in both classes, so it can be shut down when idle and woken remotely."
+   },
+   {
+    "pc_id": "7422-07",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "Needed in both classes but Wake-on-LAN is unverified, so SLEEP (no approval) is used instead of SHUTDOWN."
+   },
+   {
+    "pc_id": "7422-08",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed in both classes, so it can be shut down when idle and woken remotely."
+   },
+   {
+    "pc_id": "7422-09",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed in both classes, so it can be shut down when idle and woken remotely."
+   },
+   {
+    "pc_id": "7422-10",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed in both classes, so it can be shut down when idle and woken remotely."
+   },
+   {
+    "pc_id": "7422-11",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed in both classes, so it can be shut down when idle and woken remotely."
+   },
+   {
+    "pc_id": "7422-12",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed in both classes, so it can be shut down when idle and woken remotely."
+   },
+   {
+    "pc_id": "7422-13",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed in both classes, so it can be shut down when idle and woken remotely."
+   },
+   {
+    "pc_id": "7422-14",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed in both classes, so it can be shut down when idle and woken remotely."
+   },
+   {
+    "pc_id": "7422-15",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed in both classes, so it can be shut down when idle and woken remotely."
+   },
+   {
+    "pc_id": "7422-16",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed for the 15:00 class, so it can be shut down when idle and woken remotely."
+   },
+   {
+    "pc_id": "7422-17",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed for the 15:00 class, so it can be shut down when idle and woken remotely."
+   },
+   {
+    "pc_id": "7422-18",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed for the 15:00 class, so it can be shut down when idle and woken remotely."
+   },
+   {
+    "pc_id": "7422-19",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed for the 15:00 class, so it can be shut down when idle and woken remotely."
+   },
+   {
+    "pc_id": "7422-20",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified and needed for the 15:00 class, so it can be shut down when idle and woken remotely."
+   },
+   {
+    "pc_id": "7422-21",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and not needed by any class, so it can be shut down when idle."
+   },
+   {
+    "pc_id": "7422-22",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and not needed by any class, so it can be shut down when idle."
+   },
+   {
+    "pc_id": "7422-23",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and not needed by any class, so it can be shut down when idle."
+   },
+   {
+    "pc_id": "7422-24",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN unverified and not needed by any class, so SLEEP (no approval) is used instead of SHUTDOWN."
+   },
+   {
+    "pc_id": "7422-25",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and not needed by any class, so it can be shut down when idle."
+   },
+   {
+    "pc_id": "7422-26",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN unverified and not needed by any class, so SLEEP (no approval) is used instead of SHUTDOWN."
+   },
+   {
+    "pc_id": "7422-27",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and not needed by any class, so it can be shut down when idle."
+   },
+   {
+    "pc_id": "7422-28",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN verified and not needed by any class, so it can be shut down when idle."
+   },
+   {
+    "pc_id": "7422-ADMIN",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Admin PC, so no action is permitted under the safety policy."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 2014,
+  "output_tokens": 3910,
+  "cache_read_input_tokens": 4042,
+  "cache_creation_input_tokens": 0,
+  "calls": 2
+ },
+ "tool_calls": [
+  "read_lab_schedule",
+  "get_pc_status"
+ ],
+ "label": "LLM proposal (not a decision; reviewed by the safety policy)"
+}

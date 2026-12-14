@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.claude/
+.vscode/
+.env
+.streamlit/secrets.toml
+data/electricity*.csv
+data/*.db

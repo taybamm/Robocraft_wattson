@@ -1,0 +1,196 @@
+{
+ "model": "claude-haiku-5-5",
+ "lab_id": "7422",
+ "date": "2026-09-07",
+ "plan": {
+  "summary": "Lab 7422 has one 09:30-11:30 Practical needing 21 student PCs (7422-01 to 7422-21). PCs 02-21 are woken 15 minutes before class. Verified-WoL PCs go to SHUTDOWN, which needs no approval. Unverified PCs 03 and 07 go to SLEEP, which needs no approval. Unused PCs 22-28 are shut down or slept outside class. Protected PC 01 and the admin PC are left unchanged.",
+  "pcs": [
+   {
+    "pc_id": "7422-01",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Protected PC, so no action is taken; it is needed for the 09:30 class and must be checked on manually."
+   },
+   {
+    "pc_id": "7422-02",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN allows shutdown when idle (Class B) and wake at 09:15."
+   },
+   {
+    "pc_id": "7422-03",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; no verified Wake-on-LAN, so SLEEP (no approval) rather than SHUTDOWN, and wake at 09:15."
+   },
+   {
+    "pc_id": "7422-04",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-05",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-06",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-07",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; no verified Wake-on-LAN, so SLEEP (no approval) rather than SHUTDOWN, and wake at 09:15."
+   },
+   {
+    "pc_id": "7422-08",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-09",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-10",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-11",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-12",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-13",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-14",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-15",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-16",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-17",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-18",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-19",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-20",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-21",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Needed for the 09:30 class; verified Wake-on-LAN (Class B), wake at 09:15."
+   },
+   {
+    "pc_id": "7422-22",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by any class today; verified Wake-on-LAN allows shutdown when idle (Class B)."
+   },
+   {
+    "pc_id": "7422-23",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by any class today; verified Wake-on-LAN allows shutdown when idle (Class B)."
+   },
+   {
+    "pc_id": "7422-24",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Not needed by any class today; no verified Wake-on-LAN, so SLEEP (no approval) rather than SHUTDOWN."
+   },
+   {
+    "pc_id": "7422-25",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by any class today; verified Wake-on-LAN allows shutdown when idle (Class B)."
+   },
+   {
+    "pc_id": "7422-26",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Not needed by any class today; no verified Wake-on-LAN, so SLEEP (no approval) rather than SHUTDOWN."
+   },
+   {
+    "pc_id": "7422-27",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by any class today; verified Wake-on-LAN allows shutdown when idle (Class B)."
+   },
+   {
+    "pc_id": "7422-28",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Not needed by any class today; verified Wake-on-LAN allows shutdown when idle (Class B)."
+   },
+   {
+    "pc_id": "7422-ADMIN",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Admin PC, protected; any action is forbidden."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 1962,
+  "output_tokens": 3987,
+  "cache_read_input_tokens": 4042,
+  "cache_creation_input_tokens": 0,
+  "calls": 2
+ },
+ "tool_calls": [
+  "read_lab_schedule",
+  "get_pc_status"
+ ],
+ "label": "LLM proposal (not a decision; reviewed by the safety policy)"
+}

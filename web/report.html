@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wattson · Daily report</title><link rel="icon" href="img/icon.svg"><link rel="stylesheet" href="css/wattson.css">
+<style>
+  .grid{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;margin-top:22px;align-items:start}
+  /* the battery Wattson holds, used as the day's saving gauge */
+  .gauge{display:flex;flex-direction:column;align-items:center;padding:34px 20px 26px;background:var(--surface);border:1px solid var(--hair);border-radius:18px}
+  .bat{position:relative;width:124px;height:230px;border:2px solid var(--silver);border-radius:16px}
+  .bat:before{content:"";position:absolute;top:-12px;left:50%;margin-left:-22px;width:44px;height:8px;background:var(--silver);border-radius:3px 3px 0 0}
+  .bat .fill{position:absolute;left:8px;right:8px;bottom:8px;height:0;border-radius:9px;transition:height 1.2s cubic-bezier(.2,.7,.2,1);
+             background:linear-gradient(180deg,#D3EA8F,var(--green) 40%,var(--green-deep));box-shadow:0 0 34px rgba(184,213,107,.5)}
+  .bat .lvl{position:absolute;left:8px;right:8px;border-top:1px dashed rgba(236,230,214,.2)}
+  .gauge .n{font-family:var(--serif);font-weight:500;font-size:54px;margin-top:28px;color:var(--green);line-height:1}
+  .gauge .caps{margin-top:12px;text-align:center;line-height:1.8}
+  .gauge p{font-size:13px;color:var(--silver);text-align:center;line-height:1.6;margin-top:14px;max-width:250px}
+  .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+  .f{padding:20px 22px;background:var(--surface);border:1px solid var(--hair);border-radius:18px}
+  .f .n{font-family:var(--serif);font-weight:500;font-size:40px;line-height:1;margin-top:10px}
+  .f .d{font-size:12.5px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .tl{margin-top:16px;padding:20px 22px;background:var(--surface);border:1px solid var(--hair);border-radius:18px}
+  .tl svg{width:100%;height:auto;display:block}
+  .leads{display:flex;gap:14px 36px;flex-wrap:wrap;align-items:center;margin-top:16px;padding:16px 22px;background:var(--surface);border:1px solid var(--hair);border-radius:18px}
+  .leads div{font-size:13px;color:var(--silver)}
+  .leads b{font-family:var(--serif);font-weight:500;font-size:22px;margin-right:8px;color:var(--ivory)}
+  details{margin-top:16px;padding:16px 22px;background:var(--surface);border:1px solid var(--hair);border-radius:18px}
+  summary{cursor:pointer;font-family:var(--mono);font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--muted)}
+  @media (max-width:1100px){.grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+</style></head>
+<body><div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main">
+    <div class="top">
+      <div><div class="caps">Daily report · six labs · simulated</div><h1 id="title">&nbsp;</h1></div>
+      <div class="chips" id="dates"></div>
+    </div>
+    <div class="note" style="margin-top:6px"><b>WATTSON</b><span id="say">&nbsp;</span></div>
+    <div id="body"><div class="loading" style="margin-top:30px">Loading the report…</div></div>
+  </main>
+</div>
+<script type="module">
+import { api } from "./js/api.js";
+import { shell, $, esc, kwh, num, toMin, longDate, dateChips, param, fail } from "./js/shell.js";
+shell("All values are simulated.<br>LLM energy is estimated.");
+
+let overviewDays = [];
+
+function timeline(ov, s) {
+  // one row per lab, 08:00-16:00: green = share of PCs off or asleep that hour; ivory = class; tick = woken before class
+  const X0 = 64, H = 66, RH = 44, TOP = 30, W = X0 + 8 * H + 150, x = (m) => X0 + (m / 60 - 8) * H;
+  const byLab = Object.fromEntries(s.labs.map((l) => [l.lab_id, l]));
+  const g = [`<svg viewBox="0 0 ${W} ${TOP + ov.labs.length * RH + 8}" role="img" aria-label="The day, lab by lab" font-family="IBM Plex Mono, monospace">`];
+  for (let h = 8; h <= 16; h++) g.push(`<text x="${x(h * 60)}" y="14" font-size="11" fill="#A39E91" text-anchor="middle">${String(h).padStart(2, "0")}:00</text><line x1="${x(h * 60)}" y1="20" x2="${x(h * 60)}" y2="${TOP + ov.labs.length * RH}" stroke="rgba(236,230,214,.06)"/>`);
+  g.push(`<text x="${x(960) + 24}" y="14" font-size="10.5" fill="#A39E91">kWh  no control → Wattson</text>`);
+  ov.labs.forEach((lab, i) => {
+    const y = TOP + i * RH, cy = y + RH / 2, n = lab.pcs.length;
+    g.push(`<text x="0" y="${cy + 6}" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="18" fill="#ECE6D6">${lab.lab_id}</text>`);
+    for (let h = 8; h < 16; h++) {
+      const codes = lab.hours[h - ov.first_hour] || "", rest = [...codes].filter((c) => c === "r" || c === "s").length;
+      g.push(`<rect x="${x(h * 60) + 1}" y="${y + 10}" width="${H - 2}" height="${RH - 20}" fill="#B8D56B" opacity="${(rest / n * 0.85).toFixed(2)}"><title>${lab.lab_id} ${h}:00 · ${rest} of ${n} resting</title></rect>`);
+    }
+    lab.classes.forEach((c) => {
+      const a = Math.max(480, toMin(c.start)), b = Math.min(960, toMin(c.end));
+      g.push(`<rect x="${x(a) + 1}" y="${y + 10}" width="${x(b) - x(a) - 2}" height="${RH - 20}" fill="#ECE6D6"><title>${esc(c.course)} ${c.start}–${c.end}, ${c.students} students</title></rect><text x="${x(a) + 9}" y="${cy + 4}" font-size="10.5" letter-spacing="1.4" fill="#282725">CLASS</text>`);
+    });
+    ov.actions.filter((a) => a.lab_id === lab.lab_id && a.action === "WAKE_BEFORE_SCHEDULED_USE").forEach((a) => {
+      const wx = x(toMin(a.time));
+      g.push(`<line x1="${wx}" y1="${y + 5}" x2="${wx}" y2="${y + RH - 5}" stroke="#ECE6D6" stroke-width="2"/><text x="${wx - 6}" y="${y + 7}" font-size="9.5" fill="#BDBAB2" text-anchor="end">woke ${a.pcs} · ${a.time}</text>`);
+    });
+    const l = byLab[lab.lab_id];
+    if (l) g.push(`<text x="${x(960) + 24}" y="${cy + 6}" font-family="Cormorant Garamond, Georgia, serif" font-weight="600" font-size="17" fill="#A39E91">${kwh(l.baseline_kwh)}<tspan fill="#6E6A61">  →  </tspan><tspan fill="#B8D56B">${kwh(l.managed_kwh)}</tspan></text>`);
+  });
+  return g.join("") + "</svg>";
+}
+
+function say(s) {
+  const busy = [...s.labs].sort((a, b) => b.managed_kwh - a.managed_kwh)[0];
+  let t = `I saved ${kwh(s.net_saving_kwh)} kWh today, after my own host and my estimated Claude calls.`;
+  if (busy && busy.managed_kwh > 1) t += ` ${busy.lab_id} used the most because its PCs were needed for class.`;
+  t += s.not_ready ? ` ${s.not_ready} PC${s.not_ready > 1 ? "s were" : " was"} not ready in time; they are listed for you.` : " Every class found its PCs ready.";
+  return t;
+}
+
+async function load(date) {
+  $("#title").textContent = longDate(date);
+  let s, ov = null;
+  try {
+    s = await api.summary(date);
+    if (overviewDays.includes(date)) ov = await api.overview(date);
+  } catch (e) { return fail($("#body"), e); }
+  const pct = s.baseline_kwh ? s.net_saving_kwh / s.baseline_kwh : 0;
+  $("#say").textContent = "“" + say(s) + "”";
+  const lead = (n, t) => `<div><b class="${n ? "" : "g"}">${num(n)}</b>${t}</div>`;
+  $("#body").innerHTML = `
+    <div class="grid">
+      <div class="gauge">
+        <div class="bat" role="img" aria-label="${Math.round(pct * 100)} percent of the day's energy saved">
+          <div class="lvl" style="bottom:25%"></div><div class="lvl" style="bottom:50%"></div><div class="lvl" style="bottom:75%"></div><div class="fill" id="fill"></div></div>
+        <div class="n">${kwh(s.net_saving_kwh)} kWh</div>
+        <div class="caps">Saved today<br>${Math.round(pct * 100)}% of ${kwh(s.baseline_kwh)} kWh</div>
+        <p>Net of Wattson's own host (${kwh(s.host_kwh, 2)} kWh) and the estimated energy of ${num(s.llm_tokens)} Claude tokens.</p>
+      </div>
+      <div>
+        <div class="facts">
+          <div class="f"><div class="caps">Not ready for class</div><div class="n ${s.not_ready ? "" : "g"}">${s.not_ready ? s.not_ready : '<span class="ring">0</span>'}</div><div class="d">Class PCs that were still off when the class began</div></div>
+          <div class="f"><div class="caps">Flagged, not touched</div><div class="n">${s.flagged}</div><div class="d">Unknown or stale status: no action, listed here</div></div>
+          <div class="f"><div class="caps">Left for the technician</div><div class="n">${s.left_for_technician}</div><div class="d">at 16:00, instead of ${s.manual_shutdowns_without_wattson} by hand without Wattson</div></div>
+        </div>
+        ${ov ? `<div class="tl"><div class="caps">The day, lab by lab</div>
+          <div class="key" style="margin:12px 0 14px"><span><i class="pc r" style="width:18px;height:10px;border-radius:1px"></i>PCs off or asleep</span><span><i class="pc u" style="width:18px;height:10px;border-radius:1px"></i>Class, PCs in use</span><span><i style="width:2px;height:14px;background:var(--ivory)"></i>Woken before class</span></div>
+          ${timeline(ov, s)}</div>` : `<p class="sub" style="margin-top:24px">No hour-by-hour data for this day (labs closed).</p>`}
+        <div class="leads">
+          ${lead(s.wake_failed, "wakes failed after 3 attempts")}
+          <div><b>${s.executed.sleep}</b>sleep · <b style="margin-left:10px">${s.executed.shutdown}</b>shutdown · <b style="margin-left:10px">${s.executed.wake}</b>wake (virtual)</div>
+          <div><span class="pill">${s.planner === "llm_replay" ? "Plans: Claude (recorded)" : "Plans: " + esc(s.planner)}</span></div>
+        </div>
+        ${s.alerts.length ? `<details><summary>${s.alerts.length} alerts for the morning</summary>
+          <table class="data" style="margin-top:14px"><thead><tr><th>Time</th><th>PC</th><th>Alert</th></tr></thead><tbody>
+          ${s.alerts.map((a) => `<tr><td class="mono">${esc(String(a.timestamp).slice(11, 16))}</td><td class="mono">${esc(a.pc_id)}</td><td>${esc(a.detail)}</td></tr>`).join("")}</tbody></table></details>` : ""}
+      </div>
+    </div>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => ($("#fill").style.height = `calc((100% - 16px) * ${Math.max(0, Math.min(1, pct)).toFixed(3)})`)));
+}
+
+try {
+  const d = await api.days();
+  overviewDays = d.overview;
+  const open = d.reports.filter((x) => d.overview.includes(x));
+  const list = open.length ? open : d.reports;
+  const pick = list.includes(param("date")) ? param("date") : list[0];
+  dateChips($("#dates"), list, pick, load);
+  load(pick);
+} catch (e) { fail($("#body"), e); }
+</script>
+</body></html>

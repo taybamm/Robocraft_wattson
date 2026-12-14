@@ -1,0 +1,73 @@
+{
+  "label": "simulated",
+  "seed": 2026,
+  "simulated_days": 63,
+  "days_scored_per_lab": 35,
+  "metric": "nMAE (MAE / mean actual load), lower is better",
+  "scored_days": "days with load only; closed days (Friday, Saturday) have no load and are not scored",
+  "model_nmae_mean": 0.8902,
+  "naive_nmae_mean": 0.1448,
+  "profile_nmae_mean": 0.1292,
+  "model_wins_days": 2,
+  "profile_beats_naive_days": 126,
+  "days_total": 210,
+  "by_lab": {
+    "7419": {
+      "model_nmae": 0.8691,
+      "naive_nmae": 0.1369,
+      "profile_nmae": 0.0992
+    },
+    "7420": {
+      "model_nmae": 0.7878,
+      "naive_nmae": 0.1405,
+      "profile_nmae": 0.163
+    },
+    "7422": {
+      "model_nmae": 0.8803,
+      "naive_nmae": 0.1516,
+      "profile_nmae": 0.1301
+    },
+    "7424": {
+      "model_nmae": 1.0676,
+      "naive_nmae": 0.1901,
+      "profile_nmae": 0.1909
+    },
+    "7426": {
+      "model_nmae": 0.8519,
+      "naive_nmae": 0.139,
+      "profile_nmae": 0.1094
+    },
+    "7428": {
+      "model_nmae": 0.8845,
+      "naive_nmae": 0.1105,
+      "profile_nmae": 0.0825
+    }
+  },
+  "by_weekday": {
+    "Monday": {
+      "model_nmae": 0.8538,
+      "naive_nmae": 0.0871,
+      "profile_nmae": 0.0622
+    },
+    "Sunday": {
+      "model_nmae": 0.9535,
+      "naive_nmae": 0.1826,
+      "profile_nmae": 0.1719
+    },
+    "Thursday": {
+      "model_nmae": 0.8327,
+      "naive_nmae": 0.0962,
+      "profile_nmae": 0.0916
+    },
+    "Tuesday": {
+      "model_nmae": 0.9302,
+      "naive_nmae": 0.1728,
+      "profile_nmae": 0.1569
+    },
+    "Wednesday": {
+      "model_nmae": 0.8807,
+      "naive_nmae": 0.1851,
+      "profile_nmae": 0.1633
+    }
+  }
+}

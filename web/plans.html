@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wattson · Day plans</title><link rel="icon" href="img/icon.svg"><link rel="stylesheet" href="css/wattson.css">
+<style>
+  .filters{display:flex;gap:14px 28px;flex-wrap:wrap;align-items:center;margin:8px 0 24px}
+  .labtabs{display:flex;gap:8px;overflow-x:auto;padding:0 6px}
+  .labtabs button{padding:12px 22px 14px;font-family:var(--serif);font-weight:500;font-size:20px;color:var(--muted);border-radius:16px 16px 0 0;border:1px solid transparent;border-bottom:0;flex:none}
+  .labtabs button:hover{color:var(--ivory);background:rgba(236,230,214,.04)}
+  .labtabs button[aria-pressed="true"]{color:var(--ivory);background:var(--surface);border-color:var(--hair);position:relative;top:1px;z-index:1}
+  .labtabs button[aria-pressed="true"]:after{content:"";display:block;height:2px;margin-top:6px;background:var(--green);border-radius:2px}
+  #body{background:var(--surface);border:1px solid var(--hair);border-radius:18px;padding:22px}
+  .cols{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
+  .sub-card{background:var(--bg-2);border:1px solid var(--hair);border-radius:14px;padding:20px 22px}
+  .sub-card + .sub-card{margin-top:16px}
+  .plan{font-family:var(--serif);font-style:italic;font-weight:500;font-size:21px;line-height:1.5;color:var(--silver);max-width:820px}
+  .who{margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:1px;color:var(--muted)}
+  .room{display:grid;grid-template-columns:repeat(7,26px);gap:9px;margin-top:16px}
+  .room .pc{width:26px;height:26px;cursor:pointer}
+  .room .pc.sel{outline:2px solid var(--ivory);outline-offset:2px}
+  .room .pc.wk{position:relative}
+  .room .pc.wk:before{content:"";position:absolute;top:-5px;right:-5px;width:8px;height:8px;border-radius:50%;background:var(--ivory);border:2px solid var(--bg)}
+  .counts{display:grid;gap:10px;margin-top:22px;font-size:13px;color:var(--silver)}
+  .counts div{display:flex;align-items:center;gap:10px}
+  .counts b{font-family:var(--serif);font-weight:500;font-size:20px;color:var(--ivory);min-width:28px}
+  .act{font-family:var(--mono);font-size:11px;letter-spacing:1px}
+  .act.SHUTDOWN{color:var(--green)} .act.SLEEP{color:var(--green)} .act.LEAVE_UNCHANGED{color:var(--muted)}
+  tr.sel td{background:rgba(236,230,214,.04)}
+  @media (max-width:1100px){.cols{grid-template-columns:1fr}}
+</style></head>
+<body><div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main">
+    <div class="top">
+      <div><div class="caps">Recorded day plans · a proposal, never an order</div><h1>What Wattson planned</h1>
+        <div class="sub">Each morning a model writes one plan per lab. Every step is then checked by the safety policy before it can run.</div></div>
+    </div>
+    <div class="filters">
+      <div class="chips" id="dates"></div>
+      <label style="display:flex;gap:10px;align-items:center"><span class="caps">Model</span><select id="model"></select></label>
+    </div>
+    <div class="labtabs" id="labs" role="group" aria-label="Lab"></div>
+    <div id="body"><div class="loading">Loading plans…</div></div>
+  </main>
+</div>
+<script type="module">
+import { api } from "./js/api.js";
+import { shell, $, esc, num, dateChips, param, fail } from "./js/shell.js";
+shell();
+
+let all = [], date = null, model = null, lab = null;
+const code = (p) => p.idle_action === "SHUTDOWN" ? "r" : p.idle_action === "SLEEP" ? "s" : "p";
+const WORD = { SHUTDOWN: "Shut down when idle", SLEEP: "Sleep when idle", LEAVE_UNCHANGED: "Leave alone" };
+
+function render() {
+  const pool = all.filter((r) => r.date === date && r.model === model);
+  const labs = [...new Set(pool.map((r) => r.lab_id))].sort();
+  if (!labs.includes(lab)) lab = labs[0];
+  $("#labs").innerHTML = labs.map((l) => `<button aria-pressed="${l === lab}" data-l="${l}">${l}</button>`).join("");
+  const rec = pool.find((r) => r.lab_id === lab);
+  if (!rec) { $("#body").innerHTML = '<div class="empty">No recorded plan for this day and model.</div>'; return; }
+  const n = (a) => rec.pcs.filter((p) => p.idle_action === a).length, wk = rec.pcs.filter((p) => p.wake_before_use).length;
+  $("#body").innerHTML = `
+    <div class="cols">
+      <section>
+        <div class="sub-card"><p class="plan">“${esc(rec.summary)}”</p>
+        <div class="who">${esc(rec.model)} · ${num(rec.tokens)} tokens · tools used: ${esc(rec.tool_calls.join(", ") || "none")}</div></div>
+        <div class="sub-card"><table class="data">
+          <thead><tr><th>PC</th><th>When idle</th><th>Wake before class</th><th>Why</th></tr></thead>
+          <tbody>${rec.pcs.map((p) => `<tr id="r-${esc(p.pc_id)}"><td class="mono">${esc(p.pc_id)}</td><td><span class="act ${esc(p.idle_action)}">${WORD[p.idle_action] || esc(p.idle_action)}</span></td><td>${p.wake_before_use ? "yes" : "–"}</td><td>${esc(p.reason)}</td></tr>`).join("")}</tbody>
+        </table></div>
+      </section>
+      <aside class="sub-card">
+        <div class="caps">Lab ${esc(lab)} · the plan at a glance</div>
+        <div class="room">${rec.pcs.map((p) => `<i class="pc ${code(p)}${p.wake_before_use ? " wk" : ""}" data-pc="${esc(p.pc_id)}" title="${esc(p.pc_id)}: ${esc(WORD[p.idle_action] || p.idle_action)}${p.wake_before_use ? ", woken before class" : ""}"></i>`).join("")}</div>
+        <div class="counts">
+          <div><b>${n("SHUTDOWN")}</b><i class="pc r"></i>shut down when idle</div>
+          <div><b>${n("SLEEP")}</b><i class="pc s"></i>sleep when idle</div>
+          <div><b>${n("LEAVE_UNCHANGED")}</b><i class="pc p"></i>left alone</div>
+          <div><b>${wk}</b><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ivory)"></span>woken before class</div>
+        </div>
+        <p class="sub" style="margin-top:22px;font-size:13px;color:var(--muted);line-height:1.6">Click a square to find its line. The policy, not the model, has the last word: a step it does not allow never runs.</p>
+      </aside>
+    </div>`;
+}
+
+$("#labs").onclick = (e) => { const b = e.target.closest("[data-l]"); if (b) { lab = b.dataset.l; render(); } };
+$("#model").onchange = () => { model = $("#model").value; render(); };
+$("#body").onclick = (e) => {
+  const sq = e.target.closest("[data-pc]"); if (!sq) return;
+  document.querySelectorAll(".sel").forEach((x) => x.classList.remove("sel"));
+  sq.classList.add("sel"); const row = document.getElementById("r-" + sq.dataset.pc);
+  row.classList.add("sel"); row.scrollIntoView({ behavior: "smooth", block: "center" });
+};
+
+try {
+  all = await api.plans();
+  if (!all.length) { $("#body").innerHTML = '<div class="empty">No recorded plans yet. Run the planner with --planner llm-live.</div>'; }
+  else {
+    const dates = [...new Set(all.map((r) => r.date))].sort();
+    const models = [...new Set(all.map((r) => r.model))].sort();
+    model = models.find((m) => m.includes("haiku")) || models[0];
+    $("#model").innerHTML = models.map((m) => `<option ${m === model ? "selected" : ""}>${esc(m)}</option>`).join("");
+    date = dates.includes(param("date")) ? param("date") : dates[0];
+    dateChips($("#dates"), dates, date, (d) => { date = d; render(); });
+    render();
+  }
+} catch (e) { fail($("#body"), e); }
+</script>
+</body></html>

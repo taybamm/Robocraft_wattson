@@ -1,0 +1,13 @@
+week,no_control_kwh,wattson_total_kwh,net_saving_kwh,net_saving_percent,safety_violations,pcs_not_ready_wattson,pcs_not_ready_no_control,energy_label
+1,101.958,73.565,28.393,27.85,0,74,448,simulated
+2,96.814,73.535,23.279,24.04,0,72,468,simulated
+3,99.903,73.452,26.451,26.48,0,69,424,simulated
+4,100.809,73.771,27.038,26.82,0,55,417,simulated
+5,99.305,73.711,25.594,25.77,0,69,449,simulated
+6,97.877,73.327,24.55,25.08,0,70,449,simulated
+7,99.473,73.785,25.688,25.82,0,73,445,simulated
+8,98.353,73.674,24.678,25.09,0,66,453,simulated
+9,101.595,73.713,27.882,27.44,0,63,421,simulated
+10,100.736,73.731,27.005,26.81,0,64,438,simulated
+11,98.641,73.74,24.901,25.24,0,62,439,simulated
+12,99.205,73.466,25.739,25.94,0,63,441,simulated

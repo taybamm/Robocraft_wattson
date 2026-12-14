@@ -1,0 +1,184 @@
+{
+ "model": "claude-haiku-5-5",
+ "lab_id": "7419",
+ "date": "2026-09-07",
+ "plan": {
+  "summary": "Lab 7419 on Monday 2026-09-07: classes at 08:00-10:00 (22 PCs) and 11:00-12:00 (26 PCs), so PCs 01-26 are all needed. Verified-WOL student PCs are shut down when idle (Class B, no approval). Non-WOL PCs 09, 10, 14 and 24 are put to SLEEP (Class A, no approval) rather than shut down, so they stay wakeable without supervisor approval. Protected PC 01 and the admin PC are left unchanged. Student PCs 02-26 are woken 15 minutes before classes (07:45 for the 08:00 class, 10:45 for the 11:00 class).",
+  "pcs": [
+   {
+    "pc_id": "7419-01",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Protected PC, so no automated action; staff should check it is on for the 08:00 class."
+   },
+   {
+    "pc_id": "7419-02",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-03",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-04",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-05",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-06",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-07",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-08",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-09",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No verified Wake-on-LAN, so SLEEP (approval-free and wakeable) is used instead of a shutdown that would need approval and could not be woken remotely."
+   },
+   {
+    "pc_id": "7419-10",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No verified Wake-on-LAN, so SLEEP (approval-free and wakeable) is used instead of a shutdown that would need approval and could not be woken remotely."
+   },
+   {
+    "pc_id": "7419-11",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-12",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-13",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-14",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No verified Wake-on-LAN, so SLEEP (approval-free and wakeable) is used instead of a shutdown that would need approval and could not be woken remotely."
+   },
+   {
+    "pc_id": "7419-15",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-16",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-17",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-18",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-19",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-20",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-21",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-22",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-23",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-24",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No verified Wake-on-LAN, so SLEEP (approval-free and wakeable) is used instead of a shutdown that would need approval and could not be woken remotely."
+   },
+   {
+    "pc_id": "7419-25",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-26",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Wake-on-LAN verified, so shutdown when idle is approval-free and it can be woken remotely."
+   },
+   {
+    "pc_id": "7419-ADMIN",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Admin PC is protected and forbidden to change."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 1916,
+  "output_tokens": 3626,
+  "cache_read_input_tokens": 4042,
+  "cache_creation_input_tokens": 0,
+  "calls": 2
+ },
+ "tool_calls": [
+  "read_lab_schedule",
+  "get_pc_status"
+ ],
+ "label": "LLM proposal (not a decision; reviewed by the safety policy)"
+}

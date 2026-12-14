@@ -1,0 +1,196 @@
+{
+ "model": "claude-haiku-5-5",
+ "lab_id": "7422",
+ "date": "2026-09-10",
+ "plan": {
+  "summary": "Lab 7422 Thursday plan: classes need PCs 01-21 at 09:00 (theory) and 01-15 at 11:00 (practical), so PCs 01-21 get wake-before-use. PCs 22-28 are not needed for classes. Verified-WoL student PCs get SHUTDOWN (Class B, no approval). Non-WoL PCs get SLEEP (Class A, no approval) instead of SHUTDOWN, which would need supervisor approval. Protected PC 01 and the admin PC are left unchanged.",
+  "pcs": [
+   {
+    "pc_id": "7422-01",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": true,
+    "reason": "Protected PC needed for the 09:00 class; no power-state change by Wattson, only a wake before class."
+   },
+   {
+    "pc_id": "7422-02",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes, so shutdown when idle and wake remotely before 09:00 and 11:00."
+   },
+   {
+    "pc_id": "7422-03",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "Class A: no verified WoL so shutdown would need approval; sleep is approval-free and it is needed for classes."
+   },
+   {
+    "pc_id": "7422-04",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-05",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-06",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-07",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "Class A: no verified WoL so shutdown would need approval; sleep is approval-free and it is needed for classes."
+   },
+   {
+    "pc_id": "7422-08",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-09",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-10",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-11",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-12",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-13",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-14",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-15",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-16",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-17",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-18",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-19",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-20",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-21",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Class B: WoL verified and needed for classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-22",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Class B: WoL verified and not needed for scheduled classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-23",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Class B: WoL verified and not needed for scheduled classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-24",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Class A: no verified WoL so shutdown would need approval; sleep is approval-free and not needed for classes."
+   },
+   {
+    "pc_id": "7422-25",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Class B: WoL verified and not needed for scheduled classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-26",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Class A: no verified WoL so shutdown would need approval; sleep is approval-free and not needed for classes."
+   },
+   {
+    "pc_id": "7422-27",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Class B: WoL verified and not needed for scheduled classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-28",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Class B: WoL verified and not needed for scheduled classes; shutdown when idle."
+   },
+   {
+    "pc_id": "7422-ADMIN",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Admin and protected PC; Class D forbids any action."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 2013,
+  "output_tokens": 3569,
+  "cache_read_input_tokens": 4042,
+  "cache_creation_input_tokens": 0,
+  "calls": 2
+ },
+ "tool_calls": [
+  "read_lab_schedule",
+  "get_pc_status"
+ ],
+ "label": "LLM proposal (not a decision; reviewed by the safety policy)"
+}

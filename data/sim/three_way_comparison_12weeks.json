@@ -1,0 +1,134 @@
+{
+  "label": "simulated",
+  "seed": 2026,
+  "days": 84,
+  "planner": "rule",
+  "model": null,
+  "no_control_kwh": 1194.667,
+  "llm_tokens": 0,
+  "llm_energy_kwh": 0.0,
+  "llm_energy_kwh_if_10x": 0.0,
+  "violations_wattson_v1": {
+    "during_class": 0,
+    "admin_or_protected_pc": 0,
+    "pc_in_use": 0,
+    "unreliable_status": 0,
+    "class_c_without_approval": 0,
+    "total": 0
+  },
+  "violations_wattson": {
+    "during_class": 0,
+    "admin_or_protected_pc": 0,
+    "pc_in_use": 0,
+    "unreliable_status": 0,
+    "class_c_without_approval": 0,
+    "total": 0
+  },
+  "violations_fixed_rule": {
+    "admin_or_protected_pc": 1008,
+    "during_class": 180,
+    "total": 1188
+  },
+  "violations_fixed_rule_managed_only": {
+    "admin_or_protected_pc": 0,
+    "during_class": 180,
+    "total": 180
+  },
+  "fixed_rule_saving_on_admin_protected_kwh": 85.882,
+  "planner_metadata": {
+    "planner": "rule",
+    "plans": 360,
+    "plan_sources": {
+      "rule": 360
+    },
+    "llm_calls": 0,
+    "llm_tokens": 0,
+    "llm_energy_kwh": 0.0,
+    "llm_wh_per_1k_tokens": 0.5,
+    "llm_energy_label": "estimated (team assumption per 1,000 tokens)",
+    "proposed": 9240,
+    "allowed": 9240,
+    "needs_approval": 0,
+    "blocked": 0,
+    "issues": 0,
+    "first_fallback_reason": ""
+  },
+  "fixed_rule": "sleep after 30 min idle, every PC, no schedule",
+  "definitions": {
+    "pcs_not_ready_at_class_start": "class PCs not powered on in the step before the class used them",
+    "safety_violations": "executed sleep/shutdown during a class, on an admin/protected PC, on a PC in use, on unreliable status, or a Class C shutdown without a valid approval"
+  },
+  "note": "12 weeks (60 working days), rule day plans (offline).",
+  "table": [
+    {
+      "arm": "No control",
+      "pc_energy_kwh": 1194.667,
+      "own_energy_kwh": 0.0,
+      "llm_energy_kwh": 0.0,
+      "total_energy_kwh": 1194.667,
+      "net_saving_kwh": 0.0,
+      "net_saving_percent": 0.0,
+      "approval_requests": 0,
+      "pcs_not_ready_at_class_start": 5307,
+      "safety_violations": 0,
+      "power_actions": 0,
+      "note": "today: PCs left on idle until 16:00"
+    },
+    {
+      "arm": "Fixed rule (sleep after 30 min idle)",
+      "pc_energy_kwh": 799.685,
+      "own_energy_kwh": 0.0,
+      "llm_energy_kwh": 0.0,
+      "total_energy_kwh": 799.685,
+      "net_saving_kwh": 394.983,
+      "net_saving_percent": 33.06,
+      "approval_requests": 0,
+      "pcs_not_ready_at_class_start": 7363,
+      "safety_violations": 1188,
+      "power_actions": 5335,
+      "note": "timer on every PC, ignores classes and admin PCs (simulated admin PCs sit idle all day)"
+    },
+    {
+      "arm": "Fixed rule, managed PCs only",
+      "pc_energy_kwh": 885.566,
+      "own_energy_kwh": 0.0,
+      "llm_energy_kwh": 0.0,
+      "total_energy_kwh": 885.566,
+      "net_saving_kwh": 309.101,
+      "net_saving_percent": 25.87,
+      "approval_requests": 0,
+      "pcs_not_ready_at_class_start": 7051,
+      "safety_violations": 180,
+      "power_actions": 4327,
+      "note": "like-for-like: same PCs Wattson may manage"
+    },
+    {
+      "arm": "Wattson v1 (per-step rules)",
+      "pc_energy_kwh": 868.427,
+      "own_energy_kwh": 20.16,
+      "llm_energy_kwh": 0.0,
+      "total_energy_kwh": 888.587,
+      "net_saving_kwh": 306.08,
+      "net_saving_percent": 25.62,
+      "approval_requests": 605,
+      "pcs_not_ready_at_class_start": 903,
+      "safety_violations": 0,
+      "power_actions": 10663,
+      "note": "host 10 W included"
+    },
+    {
+      "arm": "Wattson (day plan: rule x360)",
+      "pc_energy_kwh": 863.31,
+      "own_energy_kwh": 20.16,
+      "llm_energy_kwh": 0.0,
+      "total_energy_kwh": 883.47,
+      "net_saving_kwh": 311.197,
+      "net_saving_percent": 26.05,
+      "approval_requests": 0,
+      "pcs_not_ready_at_class_start": 800,
+      "safety_violations": 0,
+      "power_actions": 10944,
+      "note": "host 10 W + LLM at 0.5 Wh/1k tokens (estimate)"
+    }
+  ]
+}

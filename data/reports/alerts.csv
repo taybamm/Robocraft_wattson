@@ -1,0 +1,204 @@
+timestamp,date,lab_id,pc_id,type,detail
+2026-09-06 10:00:00,2026-09-06,7426,7426-05,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-06 10:00:00,2026-09-06,7426,7426-10,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-06 11:00:00,2026-09-06,7424,7424-16,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-06 12:30:00,2026-09-06,7428,7428-08,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-06 12:30:00,2026-09-06,7428,7428-13,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-06 08:00:00,2026-09-06,7428,7428-25,morning_report_flag,status unknown: no action taken
+2026-09-06 08:30:00,2026-09-06,7422,7422-04,morning_report_flag,status unknown: no action taken
+2026-09-06 09:00:00,2026-09-06,7428,7428-11,morning_report_flag,status unknown: no action taken
+2026-09-06 09:30:00,2026-09-06,7428,7428-19,morning_report_flag,status stale: no action taken
+2026-09-06 09:45:00,2026-09-06,7428,7428-04,morning_report_flag,status unknown: no action taken
+2026-09-06 09:45:00,2026-09-06,7428,7428-06,morning_report_flag,status stale: no action taken
+2026-09-06 10:00:00,2026-09-06,7422,7422-12,morning_report_flag,status unknown: no action taken
+2026-09-06 10:15:00,2026-09-06,7426,7426-ADMIN,morning_report_flag,status unknown: no action taken
+2026-09-06 11:00:00,2026-09-06,7419,7419-ADMIN,morning_report_flag,status stale: no action taken
+2026-09-06 11:15:00,2026-09-06,7419,7419-06,morning_report_flag,status unknown: no action taken
+2026-09-06 12:00:00,2026-09-06,7426,7426-12,morning_report_flag,status stale: no action taken
+2026-09-06 12:00:00,2026-09-06,7426,7426-18,morning_report_flag,status unknown: no action taken
+2026-09-06 12:00:00,2026-09-06,7428,7428-01,morning_report_flag,status unknown: no action taken
+2026-09-06 12:45:00,2026-09-06,7420,7420-17,morning_report_flag,status stale: no action taken
+2026-09-06 12:45:00,2026-09-06,7424,7424-20,morning_report_flag,status unknown: no action taken
+2026-09-06 13:00:00,2026-09-06,7422,7422-06,morning_report_flag,status unknown: no action taken
+2026-09-06 13:15:00,2026-09-06,7420,7420-19,morning_report_flag,status unknown: no action taken
+2026-09-06 13:15:00,2026-09-06,7424,7424-08,morning_report_flag,status stale: no action taken
+2026-09-06 14:15:00,2026-09-06,7422,7422-01,morning_report_flag,status unknown: no action taken
+2026-09-06 14:45:00,2026-09-06,7424,7424-10,morning_report_flag,"status stale, unknown: no action taken"
+2026-09-06 15:00:00,2026-09-06,7424,7424-07,morning_report_flag,status unknown: no action taken
+2026-09-06 15:30:00,2026-09-06,7420,7420-16,morning_report_flag,status unknown: no action taken
+2026-09-07 08:00:00,2026-09-07,7419,7419-01,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 08:00:00,2026-09-07,7419,7419-06,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 08:00:00,2026-09-07,7419,7419-09,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 08:00:00,2026-09-07,7419,7419-10,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 08:00:00,2026-09-07,7419,7419-14,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 08:30:00,2026-09-07,7420,7420-06,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 08:30:00,2026-09-07,7420,7420-11,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 08:30:00,2026-09-07,7420,7420-16,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 08:30:00,2026-09-07,7420,7420-20,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 08:30:00,2026-09-07,7420,7420-23,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 09:00:00,2026-09-07,7426,7426-05,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 09:00:00,2026-09-07,7426,7426-10,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 09:00:00,2026-09-07,7428,7428-08,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 09:30:00,2026-09-07,7422,7422-03,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 09:30:00,2026-09-07,7422,7422-07,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 10:30:00,2026-09-07,7420,7420-06,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 10:30:00,2026-09-07,7420,7420-11,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 10:30:00,2026-09-07,7420,7420-16,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 10:30:00,2026-09-07,7420,7420-20,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 10:30:00,2026-09-07,7420,7420-23,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 10:30:00,2026-09-07,7424,7424-26,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 11:00:00,2026-09-07,7419,7419-10,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 11:00:00,2026-09-07,7419,7419-14,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 11:00:00,2026-09-07,7419,7419-24,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 13:00:00,2026-09-07,7428,7428-08,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 13:00:00,2026-09-07,7428,7428-09,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-07 08:00:00,2026-09-07,7428,7428-09,morning_report_flag,status stale: no action taken
+2026-09-07 08:15:00,2026-09-07,7424,7424-10,morning_report_flag,status unknown: no action taken
+2026-09-07 09:00:00,2026-09-07,7426,7426-09,morning_report_flag,status stale: no action taken
+2026-09-07 09:00:00,2026-09-07,7428,7428-06,morning_report_flag,status unknown: no action taken
+2026-09-07 09:15:00,2026-09-07,7420,7420-05,morning_report_flag,status unknown: no action taken
+2026-09-07 09:15:00,2026-09-07,7420,7420-19,morning_report_flag,status unknown: no action taken
+2026-09-07 09:30:00,2026-09-07,7422,7422-26,morning_report_flag,status stale: no action taken
+2026-09-07 10:00:00,2026-09-07,7424,7424-ADMIN,morning_report_flag,status conflicting: no action taken
+2026-09-07 10:00:00,2026-09-07,7426,7426-15,morning_report_flag,status unknown: no action taken
+2026-09-07 10:15:00,2026-09-07,7428,7428-16,morning_report_flag,status stale: no action taken
+2026-09-07 10:15:00,2026-09-07,7428,7428-24,morning_report_flag,status stale: no action taken
+2026-09-07 10:30:00,2026-09-07,7419,7419-10,morning_report_flag,status unknown: no action taken
+2026-09-07 10:30:00,2026-09-07,7426,7426-ADMIN,morning_report_flag,status stale: no action taken
+2026-09-07 10:45:00,2026-09-07,7426,7426-13,morning_report_flag,status unknown: no action taken
+2026-09-07 10:45:00,2026-09-07,7428,7428-14,morning_report_flag,status unknown: no action taken
+2026-09-07 11:00:00,2026-09-07,7428,7428-03,morning_report_flag,status stale: no action taken
+2026-09-07 11:15:00,2026-09-07,7419,7419-01,morning_report_flag,status stale: no action taken
+2026-09-07 11:15:00,2026-09-07,7420,7420-13,morning_report_flag,status unknown: no action taken
+2026-09-07 11:30:00,2026-09-07,7428,7428-01,morning_report_flag,status stale: no action taken
+2026-09-07 11:45:00,2026-09-07,7419,7419-12,morning_report_flag,status stale: no action taken
+2026-09-07 11:45:00,2026-09-07,7419,7419-14,morning_report_flag,status unknown: no action taken
+2026-09-07 11:45:00,2026-09-07,7419,7419-19,morning_report_flag,status stale: no action taken
+2026-09-07 12:00:00,2026-09-07,7422,7422-18,morning_report_flag,status stale: no action taken
+2026-09-07 12:15:00,2026-09-07,7420,7420-24,morning_report_flag,status unknown: no action taken
+2026-09-07 14:00:00,2026-09-07,7424,7424-05,morning_report_flag,status stale: no action taken
+2026-09-07 14:15:00,2026-09-07,7419,7419-13,morning_report_flag,status stale: no action taken
+2026-09-07 15:30:00,2026-09-07,7422,7422-08,morning_report_flag,status stale: no action taken
+2026-09-07 15:30:00,2026-09-07,7424,7424-20,morning_report_flag,status stale: no action taken
+2026-09-07 15:45:00,2026-09-07,7424,7424-21,morning_report_flag,status unknown: no action taken
+2026-09-08 08:00:00,2026-09-08,7420,7420-01,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 08:00:00,2026-09-08,7420,7420-06,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 08:00:00,2026-09-08,7420,7420-11,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 08:00:00,2026-09-08,7420,7420-16,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 08:00:00,2026-09-08,7420,7420-20,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 08:00:00,2026-09-08,7420,7420-23,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 08:00:00,2026-09-08,7428,7428-01,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 08:00:00,2026-09-08,7428,7428-08,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 08:00:00,2026-09-08,7428,7428-13,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 08:30:00,2026-09-08,7426,7426-05,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 08:30:00,2026-09-08,7426,7426-08,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 08:30:00,2026-09-08,7426,7426-10,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 09:00:00,2026-09-08,7419,7419-09,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 09:00:00,2026-09-08,7419,7419-10,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 11:00:00,2026-09-08,7422,7422-03,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 11:00:00,2026-09-08,7422,7422-07,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 11:00:00,2026-09-08,7426,7426-05,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 11:00:00,2026-09-08,7426,7426-10,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 11:00:00,2026-09-08,7426,7426-20,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 13:00:00,2026-09-08,7422,7422-03,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 13:00:00,2026-09-08,7422,7422-07,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-08 08:00:00,2026-09-08,7419,7419-22,morning_report_flag,status stale: no action taken
+2026-09-08 08:00:00,2026-09-08,7426,7426-14,morning_report_flag,status stale: no action taken
+2026-09-08 08:15:00,2026-09-08,7422,7422-22,morning_report_flag,status unknown: no action taken
+2026-09-08 08:15:00,2026-09-08,7426,7426-08,morning_report_flag,status unknown: no action taken
+2026-09-08 08:45:00,2026-09-08,7419,7419-15,morning_report_flag,status unknown: no action taken
+2026-09-08 08:45:00,2026-09-08,7428,7428-21,morning_report_flag,status unknown: no action taken
+2026-09-08 09:00:00,2026-09-08,7422,7422-21,morning_report_flag,status stale: no action taken
+2026-09-08 09:00:00,2026-09-08,7426,7426-16,morning_report_flag,status stale: no action taken
+2026-09-08 09:15:00,2026-09-08,7420,7420-07,morning_report_flag,status stale: no action taken
+2026-09-08 09:15:00,2026-09-08,7426,7426-04,morning_report_flag,status unknown: no action taken
+2026-09-08 09:15:00,2026-09-08,7428,7428-06,morning_report_flag,status stale: no action taken
+2026-09-08 09:45:00,2026-09-08,7424,7424-09,morning_report_flag,status stale: no action taken
+2026-09-08 09:45:00,2026-09-08,7426,7426-10,morning_report_flag,status stale: no action taken
+2026-09-08 10:15:00,2026-09-08,7419,7419-17,morning_report_flag,status unknown: no action taken
+2026-09-08 10:15:00,2026-09-08,7420,7420-14,morning_report_flag,status stale: no action taken
+2026-09-08 10:30:00,2026-09-08,7424,7424-20,morning_report_flag,status stale: no action taken
+2026-09-08 11:30:00,2026-09-08,7426,7426-15,morning_report_flag,"status stale, unknown: no action taken"
+2026-09-08 11:45:00,2026-09-08,7422,7422-24,morning_report_flag,status unknown: no action taken
+2026-09-08 12:15:00,2026-09-08,7419,7419-ADMIN,morning_report_flag,status unknown: no action taken
+2026-09-08 12:45:00,2026-09-08,7424,7424-16,morning_report_flag,status unknown: no action taken
+2026-09-08 13:45:00,2026-09-08,7419,7419-05,morning_report_flag,status unknown: no action taken
+2026-09-08 13:45:00,2026-09-08,7422,7422-ADMIN,morning_report_flag,status stale: no action taken
+2026-09-08 14:00:00,2026-09-08,7426,7426-12,morning_report_flag,status stale: no action taken
+2026-09-08 14:15:00,2026-09-08,7420,7420-25,morning_report_flag,status stale: no action taken
+2026-09-08 14:15:00,2026-09-08,7426,7426-13,morning_report_flag,status stale: no action taken
+2026-09-08 14:30:00,2026-09-08,7422,7422-13,morning_report_flag,status stale: no action taken
+2026-09-08 14:30:00,2026-09-08,7426,7426-25,morning_report_flag,status stale: no action taken
+2026-09-08 14:45:00,2026-09-08,7419,7419-20,morning_report_flag,status unknown: no action taken
+2026-09-08 15:00:00,2026-09-08,7420,7420-16,morning_report_flag,status unknown: no action taken
+2026-09-08 15:00:00,2026-09-08,7426,7426-05,morning_report_flag,status unknown: no action taken
+2026-09-08 15:00:00,2026-09-08,7428,7428-ADMIN,morning_report_flag,status stale: no action taken
+2026-09-08 15:15:00,2026-09-08,7428,7428-25,morning_report_flag,status unknown: no action taken
+2026-09-08 15:30:00,2026-09-08,7426,7426-21,morning_report_flag,status stale: no action taken
+2026-09-08 15:45:00,2026-09-08,7422,7422-28,morning_report_flag,status stale: no action taken
+2026-09-09 09:00:00,2026-09-09,7422,7422-03,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-09 09:00:00,2026-09-09,7422,7422-07,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-09 09:30:00,2026-09-09,7426,7426-05,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-09 09:30:00,2026-09-09,7426,7426-10,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-09 11:00:00,2026-09-09,7419,7419-09,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-09 11:00:00,2026-09-09,7419,7419-20,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-09 11:30:00,2026-09-09,7428,7428-08,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-09 15:00:00,2026-09-09,7422,7422-03,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-09 15:00:00,2026-09-09,7422,7422-07,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-09 09:15:00,2026-09-09,7419,7419-24,morning_report_flag,status unknown: no action taken
+2026-09-09 09:15:00,2026-09-09,7426,7426-25,morning_report_flag,status unknown: no action taken
+2026-09-09 09:30:00,2026-09-09,7424,7424-02,morning_report_flag,status stale: no action taken
+2026-09-09 09:30:00,2026-09-09,7426,7426-28,morning_report_flag,status unknown: no action taken
+2026-09-09 09:30:00,2026-09-09,7428,7428-20,morning_report_flag,status stale: no action taken
+2026-09-09 10:15:00,2026-09-09,7420,7420-ADMIN,morning_report_flag,status unknown: no action taken
+2026-09-09 10:45:00,2026-09-09,7419,7419-20,morning_report_flag,status stale: no action taken
+2026-09-09 11:15:00,2026-09-09,7422,7422-02,morning_report_flag,status stale: no action taken
+2026-09-09 13:15:00,2026-09-09,7420,7420-25,morning_report_flag,status unknown: no action taken
+2026-09-09 13:15:00,2026-09-09,7424,7424-22,morning_report_flag,status stale: no action taken
+2026-09-09 13:45:00,2026-09-09,7419,7419-16,morning_report_flag,status unknown: no action taken
+2026-09-09 14:30:00,2026-09-09,7420,7420-09,morning_report_flag,status stale: no action taken
+2026-09-09 14:45:00,2026-09-09,7420,7420-05,morning_report_flag,status unknown: no action taken
+2026-09-09 15:00:00,2026-09-09,7428,7428-01,morning_report_flag,status stale: no action taken
+2026-09-09 15:30:00,2026-09-09,7424,7424-20,morning_report_flag,status unknown: no action taken
+2026-09-10 09:00:00,2026-09-10,7422,7422-03,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-10 09:00:00,2026-09-10,7422,7422-07,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-10 10:30:00,2026-09-10,7428,7428-13,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-10 10:30:00,2026-09-10,7428,7428-17,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-10 11:00:00,2026-09-10,7422,7422-02,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-10 11:00:00,2026-09-10,7422,7422-03,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-10 11:00:00,2026-09-10,7422,7422-07,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-10 11:00:00,2026-09-10,7422,7422-08,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-10 11:30:00,2026-09-10,7419,7419-10,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-10 11:30:00,2026-09-10,7419,7419-14,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-10 11:30:00,2026-09-10,7419,7419-22,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-10 13:30:00,2026-09-10,7426,7426-16,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-10 15:00:00,2026-09-10,7428,7428-13,pc_not_ready_at_class_start,class started and the PC was not on; a student has to switch it on
+2026-09-10 08:15:00,2026-09-10,7426,7426-16,morning_report_flag,status unknown: no action taken
+2026-09-10 09:15:00,2026-09-10,7419,7419-12,morning_report_flag,status stale: no action taken
+2026-09-10 09:15:00,2026-09-10,7422,7422-10,morning_report_flag,status unknown: no action taken
+2026-09-10 09:30:00,2026-09-10,7419,7419-19,morning_report_flag,status unknown: no action taken
+2026-09-10 09:30:00,2026-09-10,7420,7420-09,morning_report_flag,status stale: no action taken
+2026-09-10 09:30:00,2026-09-10,7426,7426-14,morning_report_flag,status unknown: no action taken
+2026-09-10 09:45:00,2026-09-10,7422,7422-28,morning_report_flag,"status stale, unknown: no action taken"
+2026-09-10 09:45:00,2026-09-10,7426,7426-26,morning_report_flag,status stale: no action taken
+2026-09-10 10:15:00,2026-09-10,7422,7422-19,morning_report_flag,status stale: no action taken
+2026-09-10 10:15:00,2026-09-10,7426,7426-21,morning_report_flag,status stale: no action taken
+2026-09-10 10:15:00,2026-09-10,7428,7428-17,morning_report_flag,"status stale, unknown: no action taken"
+2026-09-10 10:30:00,2026-09-10,7420,7420-ADMIN,morning_report_flag,status stale: no action taken
+2026-09-10 10:30:00,2026-09-10,7428,7428-04,morning_report_flag,status unknown: no action taken
+2026-09-10 10:45:00,2026-09-10,7422,7422-02,morning_report_flag,status stale: no action taken
+2026-09-10 10:45:00,2026-09-10,7422,7422-08,morning_report_flag,status stale: no action taken
+2026-09-10 11:00:00,2026-09-10,7419,7419-01,morning_report_flag,status unknown: no action taken
+2026-09-10 11:00:00,2026-09-10,7419,7419-15,morning_report_flag,status unknown: no action taken
+2026-09-10 11:15:00,2026-09-10,7422,7422-18,morning_report_flag,status unknown: no action taken
+2026-09-10 11:45:00,2026-09-10,7420,7420-25,morning_report_flag,status stale: no action taken
+2026-09-10 12:00:00,2026-09-10,7424,7424-02,morning_report_flag,status unknown: no action taken
+2026-09-10 12:30:00,2026-09-10,7422,7422-07,morning_report_flag,status unknown: no action taken
+2026-09-10 12:30:00,2026-09-10,7426,7426-28,morning_report_flag,status unknown: no action taken
+2026-09-10 13:30:00,2026-09-10,7420,7420-21,morning_report_flag,status stale: no action taken
+2026-09-10 13:45:00,2026-09-10,7428,7428-11,morning_report_flag,status unknown: no action taken
+2026-09-10 14:00:00,2026-09-10,7428,7428-05,morning_report_flag,status unknown: no action taken
+2026-09-10 14:15:00,2026-09-10,7424,7424-10,morning_report_flag,status unknown: no action taken
+2026-09-10 14:30:00,2026-09-10,7420,7420-15,morning_report_flag,status unknown: no action taken
+2026-09-10 15:30:00,2026-09-10,7420,7420-26,morning_report_flag,status stale: no action taken
+2026-09-10 15:45:00,2026-09-10,7426,7426-23,morning_report_flag,status unknown: no action taken

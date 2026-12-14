@@ -1,0 +1,184 @@
+{
+ "model": "claude-haiku-5-5",
+ "lab_id": "7428",
+ "date": "2026-09-07",
+ "plan": {
+  "summary": "Lab 7428 on Monday 2026-09-07: classes at 09:00-10:00 (21 PCs) and 13:00-14:00 (25 PCs) use PCs 01-25. PC 01 and the admin PC are protected and left unchanged. Most student PCs have verified Wake-on-LAN, so they can be shut down when idle and woken remotely 15 minutes before each class. PCs 08 and 13 lack verified Wake-on-LAN, so they are put to sleep instead of shut down, which needs no approval and still allows waking for classes. PC 26 is not needed by any scheduled class, so it can be shut down without a wake-up.",
+  "pcs": [
+   {
+    "pc_id": "7428-01",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Protected PC, so no action is allowed; it is used in both classes and is left as is."
+   },
+   {
+    "pc_id": "7428-02",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-03",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-04",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-05",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-06",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-07",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-08",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No verified Wake-on-LAN, so sleep instead of shutdown to avoid needing approval, and wake it before each class that needs it."
+   },
+   {
+    "pc_id": "7428-09",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-10",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-11",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-12",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-13",
+    "idle_action": "SLEEP",
+    "wake_before_use": true,
+    "reason": "No verified Wake-on-LAN, so sleep instead of shutdown to avoid needing approval, and wake it before each class that needs it."
+   },
+   {
+    "pc_id": "7428-14",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-15",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-16",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-17",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-18",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-19",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-20",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-21",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-22",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-23",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-24",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-25",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": true,
+    "reason": "Verified Wake-on-LAN and needed for classes, so shutdown when idle and wake 15 minutes before each class."
+   },
+   {
+    "pc_id": "7428-26",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Verified Wake-on-LAN but not needed by any scheduled class, so shutdown when idle without a scheduled wake-up."
+   },
+   {
+    "pc_id": "7428-ADMIN",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Admin PC, so no action is allowed and it is left as is."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 1916,
+  "output_tokens": 3676,
+  "cache_read_input_tokens": 4042,
+  "cache_creation_input_tokens": 0,
+  "calls": 2
+ },
+ "tool_calls": [
+  "read_lab_schedule",
+  "get_pc_status"
+ ],
+ "label": "LLM proposal (not a decision; reviewed by the safety policy)"
+}

@@ -1,0 +1,6 @@
+metric,kwh
+Baseline PC energy,101.957619
+Wattson managed PC energy,72.300523
+Wattson host energy,1.68
+Wattson total energy,73.980523
+Net energy savings,27.977096

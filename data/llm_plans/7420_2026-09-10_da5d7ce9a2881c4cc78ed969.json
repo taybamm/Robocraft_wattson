@@ -1,0 +1,184 @@
+{
+ "model": "claude-haiku-5-5",
+ "lab_id": "7420",
+ "date": "2026-09-10",
+ "plan": {
+  "summary": "Lab 7420 has no classes scheduled on 2026-09-10, so no PC needs waking today. Verified Wake-on-LAN student PCs (02-05, 07-10, 12-15, 17-19, 21-22, 24, 26) are shut down when idle, which needs no approval. Student PCs without verified Wake-on-LAN (06, 11, 16, 20, 23, 25) are put to sleep rather than shut down, which avoids the approval-gated Class C path. Protected PC 01 and the admin PC are left unchanged.",
+  "pcs": [
+   {
+    "pc_id": "7420-01",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Protected PC, so the policy forbids any action on it."
+   },
+   {
+    "pc_id": "7420-02",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-03",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-04",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-05",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-06",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is not verified, so SLEEP (Class A, no approval) is used instead of approval-gated shutdown."
+   },
+   {
+    "pc_id": "7420-07",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-08",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-09",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-10",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-11",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is not verified, so SLEEP (Class A, no approval) is used instead of approval-gated shutdown."
+   },
+   {
+    "pc_id": "7420-12",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-13",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-14",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-15",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-16",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is not verified, so SLEEP (Class A, no approval) is used instead of approval-gated shutdown."
+   },
+   {
+    "pc_id": "7420-17",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-18",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-19",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-20",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is not verified, so SLEEP (Class A, no approval) is used instead of approval-gated shutdown."
+   },
+   {
+    "pc_id": "7420-21",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-22",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-23",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is not verified, so SLEEP (Class A, no approval) is used instead of approval-gated shutdown."
+   },
+   {
+    "pc_id": "7420-24",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-25",
+    "idle_action": "SLEEP",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is not verified, so SLEEP (Class A, no approval) is used instead of approval-gated shutdown."
+   },
+   {
+    "pc_id": "7420-26",
+    "idle_action": "SHUTDOWN",
+    "wake_before_use": false,
+    "reason": "Wake-on-LAN is verified, so idle shutdown is Class B with no approval and it can be woken remotely."
+   },
+   {
+    "pc_id": "7420-ADMIN",
+    "idle_action": "LEAVE_UNCHANGED",
+    "wake_before_use": false,
+    "reason": "Admin PC, so the policy forbids any action on it."
+   }
+  ]
+ },
+ "usage": {
+  "input_tokens": 1826,
+  "output_tokens": 3407,
+  "cache_read_input_tokens": 4042,
+  "cache_creation_input_tokens": 0,
+  "calls": 2
+ },
+ "tool_calls": [
+  "read_lab_schedule",
+  "get_pc_status"
+ ],
+ "label": "LLM proposal (not a decision; reviewed by the safety policy)"
+}

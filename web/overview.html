@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wattson · Overview</title><link rel="icon" href="img/icon.svg"><link rel="stylesheet" href="css/wattson.css">
+<style>
+  .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(280px,420px);gap:48px;align-items:end;margin-bottom:28px}
+  .scrub{display:grid;grid-template-columns:48px minmax(0,1fr) 210px;gap:22px;align-items:center;margin:4px 0 16px;padding:16px 24px;background:var(--surface);border:1px solid var(--hair);border-radius:18px}
+  .play{width:44px;height:44px;border:1px solid var(--hair-2);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px}
+  .track{position:relative;height:56px}
+  .track input{position:absolute;left:0;right:0;top:8px;width:100%;margin:0;-webkit-appearance:none;appearance:none;background:transparent;height:22px;cursor:pointer;z-index:2}
+  .track input::-webkit-slider-runnable-track{height:2px;background:var(--hair-2)}
+  .track input::-moz-range-track{height:2px;background:var(--hair-2)}
+  .track input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--green);margin-top:-8px;box-shadow:0 0 0 6px rgba(184,213,107,.15),0 0 14px rgba(184,213,107,.6)}
+  .track input::-moz-range-thumb{width:18px;height:18px;border:0;border-radius:50%;background:var(--green)}
+  .ticks{position:absolute;left:9px;right:9px;top:36px;display:flex;justify-content:space-between;font-family:var(--mono);font-size:10.5px;color:var(--muted)}
+  .cband{position:absolute;top:15px;height:8px;border-radius:1px;background:rgba(236,230,214,.16)}
+  .without{font-size:13px;color:var(--silver);line-height:1.5;text-align:right}
+  .without b{display:block;font-family:var(--serif);font-weight:500;font-size:30px;color:var(--stop);line-height:1.1}
+  .labs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,368px),1fr));gap:16px}
+  .lab{padding:20px 22px 22px;background:var(--surface);border:1px solid var(--hair);border-radius:18px}
+  .lab.live{border-color:rgba(236,230,214,.32);background:linear-gradient(180deg,rgba(236,230,214,.06),rgba(236,230,214,0)),var(--surface)}
+  .lab .t{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .lab .num{font-family:var(--serif);font-weight:500;font-size:25px}
+  .lab .st{font-family:var(--mono);font-size:10.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--green)}
+  .lab.live .st{color:var(--ivory)}
+  .room{margin-top:18px;display:grid;grid-template-columns:repeat(14,17px);gap:6px}
+  .front{display:flex;align-items:center;gap:10px;margin-top:12px;font-family:var(--mono);font-size:10.5px;color:var(--muted);letter-spacing:1.4px;text-transform:uppercase}
+  .front:after{content:"";flex:1;height:1px;background:var(--hair)}
+  .front .pc{width:13px;height:13px}
+  .lab .d{font-size:13px;color:var(--silver);margin-top:14px;line-height:1.5}
+  .lab .d b{font-weight:500;color:var(--ivory)}
+  .bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:16px}
+  .bottom > div{padding:20px 24px;background:var(--surface);border:1px solid var(--hair);border-radius:18px}
+  .next{display:grid;grid-template-columns:60px 1fr;gap:10px 18px;margin-top:14px;font-size:13.5px;color:var(--silver)}
+  .next .tm{font-family:var(--serif);font-weight:500;font-size:17px;color:var(--ivory)}
+  .next .past{opacity:.45}
+  @media (max-width:1100px){.head{grid-template-columns:1fr}.scrub{grid-template-columns:48px 1fr}.without{grid-column:1/-1;text-align:left}.bottom{grid-template-columns:1fr}}
+  @media (max-width:420px){.room{grid-template-columns:repeat(9,17px)}.scrub,.lab,.bottom > div{padding:16px}}
+</style></head>
+<body><div class="app">
+  <aside class="side" id="side"></aside>
+  <main class="main">
+    <div class="head">
+      <div>
+        <div class="caps" id="when">Loading the labs…</div>
+        <h1 id="h1">&nbsp;</h1>
+      </div>
+      <div class="note"><b>WATTSON</b><span id="say">&nbsp;</span></div>
+    </div>
+    <div class="chips" id="dates" style="margin-bottom:22px"></div>
+    <div class="scrub">
+      <button class="play" id="play" aria-label="Play the day">▶</button>
+      <div class="track" id="track">
+        <input type="range" id="hour" min="7" max="17" step="1" value="11" aria-label="Hour of the day">
+        <div class="ticks" id="ticks"></div>
+      </div>
+      <div class="without">Without Wattson<b id="wo">–</b>at this hour, mostly idle</div>
+    </div>
+    <div class="labs" id="labs"></div>
+    <div class="bottom">
+      <div>
+        <div class="caps">Key</div>
+        <div class="key" style="margin-top:14px">
+          <span><i class="pc r"></i>Off, saving</span><span><i class="pc s"></i>Asleep</span><span><i class="pc u"></i>In use</span>
+          <span><i class="pc i"></i>On, idle</span><span><i class="pc p"></i>Protected, never touched</span><span><i class="pc x"></i>Status unknown, left alone</span>
+        </div>
+      </div>
+      <div>
+        <div class="caps">What Wattson does around this hour</div>
+        <div class="next" id="next"></div>
+      </div>
+    </div>
+  </main>
+</div>
+<script type="module">
+import { api } from "./js/api.js";
+import { shell, $, esc, hh, toMin, longDate, dateChips, param, fail } from "./js/shell.js";
+shell();
+
+let day = null, timer = null;
+const input = $("#hour");
+$("#ticks").innerHTML = Array.from({ length: 11 }, (_, i) => `<span>${String(7 + i).padStart(2, "0")}</span>`).join("");
+
+function inClassAt(lab, h) {          // a class overlaps the hour h:00-h:59
+  return lab.classes.find((c) => toMin(c.start) < (h + 1) * 60 && toMin(c.end) > h * 60);
+}
+
+// Wattson's one line, written from the data of that hour
+function sayFor(h) {
+  if (h < 8) return "The labs open at 08:00. Every PC is still off from last night.";
+  if (h >= 16) return "The labs are closed. Every PC I may switch off is off; the rest are in the report for the technician.";
+  const live = day.labs.filter((l) => inClassAt(l, h)).map((l) => l.lab_id);
+  const wake = day.actions.find((a) => a.action === "WAKE_BEFORE_SCHEDULED_USE" && toMin(a.time) >= h * 60);
+  let s = live.length ? `${live.join(" and ")} ${live.length > 1 ? "are" : "is"} in class, so I keep those PCs on. The other ${6 - live.length} labs rest.`
+                      : "No lab is in class this hour, so every PC I am allowed to touch rests.";
+  if (wake) s += ` Next, I wake ${wake.pcs} PCs in ${wake.lab_id} at ${wake.time}, just before their class.`;
+  return s;
+}
+
+function render() {
+  const h = +input.value, idx = h - day.first_hour;
+  let resting = 0, live = 0;
+  day.labs.forEach((lab) => {
+    const el = document.getElementById("L" + lab.lab_id), codes = lab.hours[idx] || "";
+    const sq = el.querySelectorAll(".pc");
+    [...codes].forEach((c, i) => { sq[i].className = "pc " + c; if (c === "r" || c === "s") resting++; });
+    const cls = inClassAt(lab, h), next = lab.classes.find((c) => toMin(c.start) >= (h + 1) * 60);
+    if (cls) live++;
+    el.classList.toggle("live", !!cls);
+    el.querySelector(".st").textContent = cls ? `In class until ${cls.end}` : (h < 8 || h >= 16 ? "Closed" : "Empty");
+    const n = (ch) => [...codes].filter((x) => ch.includes(x)).length;
+    el.querySelector(".d").innerHTML = (cls ? `<b>${n("u")}</b> in use for ${esc(cls.course)}` :
+      `<b>${n("rs")}</b> resting` + (next ? ` · class at ${next.start}` : "")) +
+      (n("x") ? ` · <b>${n("x")}</b> unknown, left alone` : "");
+  });
+  $("#when").textContent = `${longDate(day.date)} · ${hh(h)} · six labs · simulated`;
+  $("#h1").innerHTML = `${resting} of ${day.pcs_total} PCs are <em>resting</em>.<br>` +
+    (h < 8 || h >= 16 ? "The labs are closed." : live === 0 ? "No lab is in class." : live === 1 ? "One lab is in class." : `${live} labs are in class.`);
+  $("#say").textContent = "“" + sayFor(h) + "”";
+  $("#wo").textContent = `${day.without_wattson_on[idx]} PCs on`;
+  const around = day.actions.filter((a) => toMin(a.time) >= (h - 1) * 60 && toMin(a.time) < (h + 2) * 60);
+  $("#next").innerHTML = around.length ? around.slice(0, 5).map((a) =>
+    `<span class="tm${toMin(a.time) < h * 60 ? " past" : ""}">${a.time}</span><span class="${toMin(a.time) < h * 60 ? "past" : ""}">${esc(a.text)}</span>`).join("")
+    : `<span class="tm">–</span><span>No power actions in these hours.</span>`;
+}
+
+async function load(date) {
+  try {
+    day = await api.overview(date);
+  } catch (e) { return fail($("#labs"), e); }
+  $("#labs").innerHTML = day.labs.map((lab) => {
+    const room = lab.pcs.filter((p) => !p.instructor), inst = lab.pcs.length - room.length;
+    return `<section class="lab" id="L${lab.lab_id}" aria-label="Lab ${lab.lab_id}">
+      <div class="t"><span class="num">${lab.lab_id}</span><span class="st"></span></div>
+      <div class="room">${room.map((p) => `<i class="pc" title="${esc(p.pc_id)}${p.wake_on_lan ? "" : " · Wake-on-LAN not verified"}"></i>`).join("")}</div>
+      <div class="front">${inst ? '<i class="pc" title="Instructor PC"></i>' : ""}Instructor</div>
+      <div class="d"></div></section>`;
+  }).join("");
+  // the instructor PC sorts last in each hour string, so it maps to the last square (in .front)
+  const track = $("#track"); track.querySelectorAll(".cband").forEach((b) => b.remove());
+  day.labs.flatMap((l) => l.classes).forEach((c) => {
+    const a = Math.max(0, (toMin(c.start) / 60 - 7) / 10), b = Math.min(1, (toMin(c.end) / 60 - 7) / 10);
+    const el = document.createElement("i"); el.className = "cband"; el.title = `${c.course} ${c.start}–${c.end}`;
+    el.style.left = `calc(9px + (100% - 18px) * ${a})`; el.style.width = `calc((100% - 18px) * ${b - a})`; track.appendChild(el);
+  });
+  render();
+}
+
+input.oninput = render;
+$("#play").onclick = () => {
+  const btn = $("#play");
+  if (timer) { clearInterval(timer); timer = null; btn.textContent = "▶"; btn.setAttribute("aria-label", "Play the day"); return; }
+  if (+input.value >= 17) input.value = 7;
+  btn.textContent = "❚❚"; btn.setAttribute("aria-label", "Pause"); render();
+  timer = setInterval(() => {
+    if (+input.value >= 17) { clearInterval(timer); timer = null; btn.textContent = "▶"; return; }
+    input.value = +input.value + 1; render();
+  }, 1100);
+};
+
+try {
+  const { overview } = await api.days();
+  const pick = overview.includes(param("date")) ? param("date") : overview[0];
+  if (param("h")) input.value = param("h");
+  dateChips($("#dates"), overview, pick, load);
+  load(pick);
+} catch (e) { fail($("#labs"), e); }
+</script>
+</body></html>

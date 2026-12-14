@@ -1,0 +1,26 @@
+seed,arm,pc_energy_kwh,own_energy_kwh,llm_energy_kwh,total_energy_kwh,net_saving_kwh,net_saving_percent,approval_requests,pcs_not_ready_at_class_start,safety_violations,power_actions,note
+2026,No control,1194.667,0.0,0.0,1194.667,0.0,0.0,0,5307,0,0,today: PCs left on idle until 16:00
+2026,Fixed rule (sleep after 30 min idle),799.685,0.0,0.0,799.685,394.983,33.06,0,7363,1188,5335,"timer on every PC, ignores classes and admin PCs (simulated admin PCs sit idle all day)"
+2026,"Fixed rule, managed PCs only",885.566,0.0,0.0,885.566,309.101,25.87,0,7051,180,4327,like-for-like: same PCs Wattson may manage
+2026,Wattson v1 (per-step rules),868.427,20.16,0.0,888.587,306.08,25.62,605,903,0,10663,host 10 W included
+2026,Wattson (day plan: rule x360),863.31,20.16,0.0,883.47,311.197,26.05,0,800,0,10944,host 10 W + LLM at 0.5 Wh/1k tokens (estimate)
+1,No control,1214.518,0.0,0.0,1214.518,0.0,0.0,0,5262,0,0,today: PCs left on idle until 16:00
+1,Fixed rule (sleep after 30 min idle),807.042,0.0,0.0,807.042,407.477,33.55,0,7368,1211,5442,"timer on every PC, ignores classes and admin PCs (simulated admin PCs sit idle all day)"
+1,"Fixed rule, managed PCs only",895.952,0.0,0.0,895.952,318.566,26.23,0,7056,203,4434,like-for-like: same PCs Wattson may manage
+1,Wattson v1 (per-step rules),879.6,20.16,0.0,899.76,314.758,25.92,820,1224,0,10395,host 10 W included
+1,Wattson (day plan: rule x360),872.228,20.16,0.0,892.388,322.131,26.52,0,1065,0,10781,host 10 W + LLM at 0.5 Wh/1k tokens (estimate)
+2,No control,1203.837,0.0,0.0,1203.837,0.0,0.0,0,5265,0,0,today: PCs left on idle until 16:00
+2,Fixed rule (sleep after 30 min idle),805.707,0.0,0.0,805.707,398.13,33.07,0,7345,1192,5376,"timer on every PC, ignores classes and admin PCs (simulated admin PCs sit idle all day)"
+2,"Fixed rule, managed PCs only",895.943,0.0,0.0,895.943,307.894,25.58,0,7033,184,4368,like-for-like: same PCs Wattson may manage
+2,Wattson v1 (per-step rules),881.198,20.16,0.0,901.358,302.479,25.13,886,1141,0,10413,host 10 W included
+2,Wattson (day plan: rule x360),873.009,20.16,0.0,893.169,310.668,25.81,0,993,0,10812,host 10 W + LLM at 0.5 Wh/1k tokens (estimate)
+3,No control,1208.347,0.0,0.0,1208.347,0.0,0.0,0,5226,0,0,today: PCs left on idle until 16:00
+3,Fixed rule (sleep after 30 min idle),805.174,0.0,0.0,805.174,403.173,33.37,0,7360,1165,5456,"timer on every PC, ignores classes and admin PCs (simulated admin PCs sit idle all day)"
+3,"Fixed rule, managed PCs only",893.385,0.0,0.0,893.385,314.962,26.07,0,7048,157,4448,like-for-like: same PCs Wattson may manage
+3,Wattson v1 (per-step rules),875.639,20.16,0.0,895.799,312.548,25.87,599,834,0,10906,host 10 W included
+3,Wattson (day plan: rule x360),869.903,20.16,0.0,890.063,318.284,26.34,0,728,0,11144,host 10 W + LLM at 0.5 Wh/1k tokens (estimate)
+4,No control,1210.824,0.0,0.0,1210.824,0.0,0.0,0,5299,0,0,today: PCs left on idle until 16:00
+4,Fixed rule (sleep after 30 min idle),802.456,0.0,0.0,802.456,408.368,33.73,0,7362,1196,5415,"timer on every PC, ignores classes and admin PCs (simulated admin PCs sit idle all day)"
+4,"Fixed rule, managed PCs only",889.623,0.0,0.0,889.623,321.201,26.53,0,7050,188,4407,like-for-like: same PCs Wattson may manage
+4,Wattson v1 (per-step rules),870.374,20.16,0.0,890.534,320.289,26.45,552,881,0,10826,host 10 W included
+4,Wattson (day plan: rule x360),865.855,20.16,0.0,886.015,324.809,26.83,0,753,0,11076,host 10 W + LLM at 0.5 Wh/1k tokens (estimate)

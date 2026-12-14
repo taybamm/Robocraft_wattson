@@ -1,0 +1,133 @@
+{
+  "table": [
+    {
+      "arm": "No control",
+      "pc_energy_kwh": 101.958,
+      "own_energy_kwh": 0.0,
+      "llm_energy_kwh": 0.0,
+      "total_energy_kwh": 101.958,
+      "net_saving_kwh": 0.0,
+      "net_saving_percent": 0.0,
+      "approval_requests": 0,
+      "pcs_not_ready_at_class_start": 450,
+      "safety_violations": 0,
+      "power_actions": 0,
+      "note": "today: PCs left on idle until 16:00"
+    },
+    {
+      "arm": "Fixed rule (sleep after 30 min idle)",
+      "pc_energy_kwh": 66.857,
+      "own_energy_kwh": 0.0,
+      "llm_energy_kwh": 0.0,
+      "total_energy_kwh": 66.857,
+      "net_saving_kwh": 35.101,
+      "net_saving_percent": 34.43,
+      "approval_requests": 0,
+      "pcs_not_ready_at_class_start": 615,
+      "safety_violations": 98,
+      "power_actions": 455,
+      "note": "timer on every PC, ignores classes and admin PCs (simulated admin PCs sit idle all day)"
+    },
+    {
+      "arm": "Fixed rule, managed PCs only",
+      "pc_energy_kwh": 74.014,
+      "own_energy_kwh": 0.0,
+      "llm_energy_kwh": 0.0,
+      "total_energy_kwh": 74.014,
+      "net_saving_kwh": 27.944,
+      "net_saving_percent": 27.41,
+      "approval_requests": 0,
+      "pcs_not_ready_at_class_start": 589,
+      "safety_violations": 14,
+      "power_actions": 371,
+      "note": "like-for-like: same PCs Wattson may manage"
+    },
+    {
+      "arm": "Wattson v1 (per-step rules)",
+      "pc_energy_kwh": 72.301,
+      "own_energy_kwh": 1.68,
+      "llm_energy_kwh": 0.0,
+      "total_energy_kwh": 73.981,
+      "net_saving_kwh": 27.977,
+      "net_saving_percent": 27.44,
+      "approval_requests": 50,
+      "pcs_not_ready_at_class_start": 82,
+      "safety_violations": 0,
+      "power_actions": 898,
+      "note": "host 10 W included"
+    },
+    {
+      "arm": "Wattson (day plan: llm_replay x30)",
+      "pc_energy_kwh": 71.885,
+      "own_energy_kwh": 1.822,
+      "llm_energy_kwh": 0.1424,
+      "total_energy_kwh": 73.707,
+      "net_saving_kwh": 28.25,
+      "net_saving_percent": 27.71,
+      "approval_requests": 0,
+      "pcs_not_ready_at_class_start": 74,
+      "safety_violations": 0,
+      "power_actions": 912,
+      "note": "host 10 W + LLM at 0.5 Wh/1k tokens (estimate)"
+    }
+  ],
+  "label": "simulated",
+  "seed": 2026,
+  "days": 7,
+  "planner": "llm-replay",
+  "model": "claude-haiku-5-5",
+  "no_control_kwh": 101.958,
+  "llm_tokens": 284784,
+  "llm_energy_kwh": 0.14239,
+  "llm_energy_kwh_if_10x": 1.42392,
+  "violations_wattson_v1": {
+    "during_class": 0,
+    "admin_or_protected_pc": 0,
+    "pc_in_use": 0,
+    "unreliable_status": 0,
+    "class_c_without_approval": 0,
+    "total": 0
+  },
+  "violations_wattson": {
+    "during_class": 0,
+    "admin_or_protected_pc": 0,
+    "pc_in_use": 0,
+    "unreliable_status": 0,
+    "class_c_without_approval": 0,
+    "total": 0
+  },
+  "violations_fixed_rule": {
+    "admin_or_protected_pc": 84,
+    "during_class": 14,
+    "total": 98
+  },
+  "violations_fixed_rule_managed_only": {
+    "admin_or_protected_pc": 0,
+    "during_class": 14,
+    "total": 14
+  },
+  "fixed_rule_saving_on_admin_protected_kwh": 7.157,
+  "planner_metadata": {
+    "planner": "llm_replay",
+    "plans": 30,
+    "plan_sources": {
+      "llm_replay": 30
+    },
+    "llm_calls": 60,
+    "llm_tokens": 284784,
+    "llm_energy_kwh": 0.142392,
+    "llm_wh_per_1k_tokens": 0.5,
+    "llm_energy_label": "estimated (team assumption per 1,000 tokens)",
+    "proposed": 770,
+    "allowed": 770,
+    "needs_approval": 0,
+    "blocked": 0,
+    "issues": 0,
+    "first_fallback_reason": ""
+  },
+  "fixed_rule": "sleep after 30 min idle, every PC, no schedule",
+  "definitions": {
+    "pcs_not_ready_at_class_start": "class PCs not powered on in the step before the class used them",
+    "safety_violations": "executed sleep/shutdown during a class, on an admin/protected PC, on a PC in use, on unreliable status, or a Class C shutdown without a valid approval"
+  }
+}
